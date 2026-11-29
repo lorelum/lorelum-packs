@@ -1,6 +1,6 @@
 # `pack-creator` 简体中文审阅版
 
-这里是 `pack-creator@0.3.0` 的 28 条 canonical Practice 中文 companion，供中文读者审查这套 Pack 的写作判断是否清楚、具体且适用于不同领域。中文不是另一套运行时 Pack，也不会参与召回。
+这里是 `pack-creator@0.3.1` 的 28 条 Practice 中文审阅稿。`0.3.1` 更新了资源评审清单，提供在普通代码评审中验证领域 Pack 使用情况的方法。
 
 [`../../practices`](../../practices/) 中的英文 canonical 文件是运行时权威：Practice ID、anti-pattern ID、trigger、动作、例外和发布含义都由英文文件控制。中文文件通过相同相对路径与 canonical 对应，不复制 runtime frontmatter。若中英文意义冲突，应先修正 canonical，再重新同步译文，不能只在中文中另写规则。
 

@@ -10,12 +10,12 @@ This repository is the official public catalog for installable Lorelum Knowledge
 - [`modern-web-guidance`](./packs/modern-web-guidance/README.md) — unreleased selection of web-platform decision Practices distilled from the upstream Modern Web Guidance guides; not an official Registry release.
 - `issue-pr-etiquette@0.1.1` — 12 repository-neutral Practices for filing issues, opening pull requests, and taking part in reviews: single-problem convergence with testable acceptance criteria, cited evidence, gate classification, single declared scope, conventional titles, cold-reviewer PR bodies, diff hygiene, review discipline, and honest AI-assistance disclosure. Bundles issue and PR skeleton templates as `assets/` resources.
   - [简体中文本地化](./packs/issue-pr-etiquette/i18n/zh-CN/README.md) is available as non-runtime companion content.
-- `pack-creator@0.3.0` — 28 domain-neutral Practices for defining, designing, authoring, reviewing, evaluating, localizing, and releasing Packs, including task-shaped design and repository-local project layers. The official Registry resolves the immutable `pack-creator-v0.3.0` ref.
+- `pack-creator@0.3.1` — 28 Practices for creating and evaluating Packs. This release updates the resource checklist for evaluating domain Packs in code review. Immutable release ref `pack-creator-v0.3.1`.
   - [简体中文本地化](./packs/pack-creator/i18n/zh-CN/README.md) is available as non-runtime companion content.
   - [0.3.0 release verification](./fixtures/pack-creator/pack-creator-0.3.0-release.md) records the official Registry upgrade from `0.2.1`, Practice readback, and resource check.
 - `react-web-craft@0.1.1` — 24 Practices for React web application design and performance across component state, async data flow, code loading, rendering, and component composition.
   - [简体中文本地化](./packs/react-web-craft/i18n/zh-CN/README.md) is available as non-runtime companion content.
-- `agentic-coding@0.8.0` — 39 decision-focused Practices, including [engineering conclusion reporting and concrete explanations](./packs/agentic-coding/README.md#080-explain-engineering-work-clearly). Immutable release ref: `agentic-coding-v0.8.0`; the older `0.7.0` artifact retains 37.
+- `agentic-coding@0.9.0` — 40 decision-focused Practices. This release adds guidance on [resuming delivery after a detour](./packs/agentic-coding/practices/implementation/keep-detours-from-taking-over-delivery.md) and updates the guidance on engineering tradeoffs. Immutable release ref `agentic-coding-v0.9.0`.
   - [Content adoption and retrieval observations](./fixtures/agentic-coding/baselines/agentic-coding-0.7.0-content-2026-10-30.md) include known misses and distinguish finite evidence from stable triggering or comparative superiority.
   - [Official 0.7.0 release verification](./fixtures/agentic-coding/baselines/agentic-coding-0.7.0-release-2026-10-30.md) records exact-version installation, default update from `0.6.0`, 37-ID readback, and unchanged evidence limits.
   - [简体中文本地化](./packs/agentic-coding/i18n/zh-CN/README.md) is available as non-runtime companion content.
@@ -54,7 +54,7 @@ lore pack install agentic-coding
 # Use `@version` to select an exact release.
 lore pack install <pack>
 lore pack install <pack>@<version>
-lore pack install agentic-coding@0.8.0
+lore pack install agentic-coding@0.9.0
 lore pack update <pack>
 lore pack update <pack>@<version>
 lore pack update agentic-coding@0.6.0
