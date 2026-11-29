@@ -54,6 +54,9 @@ Take the next step once the relevant facts settle the choice. Make a small, exac
 answer an analysis request with the decision. Do not add a report, approval, or test merely to show
 that you followed this Practice.
 
+When delegating, pass along the agreed constraints and acceptance criteria. Leave open design
+choices to the recipient when those choices are within their responsibility.
+
 When a diagnostic experiment requires an edit that deliberately changes normal behavior, treat that
 edit as part of the experiment. Capture the diagnostic result, undo the temporary edit and its
 temporary state, then run the normal path again. Leave the experiment in place only if the user asks

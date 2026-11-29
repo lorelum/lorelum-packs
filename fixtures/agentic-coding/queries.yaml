@@ -1018,6 +1018,30 @@ queries:
     expect: agentic-coding.implementation.choose-smallest-sufficient-design
     text: "both the direct discount rule and the plugin pipeline already meet every agreed behavior, including edge cases; the remaining decision is only which carries less new state and indirection"
 
+  # implementation.keep-detours-from-taking-over-delivery
+  - id: implementation.keep-detours-from-taking-over-delivery.p1
+    kind: positive
+    expect: agentic-coding.implementation.keep-detours-from-taking-over-delivery
+    text: "After I added a cache flag while debugging previews, CSV export stopped working on a fresh install. I am about to investigate cache initialization, but the export only needs the local snapshot and its acceptance check is still pending."
+  - id: implementation.keep-detours-from-taking-over-delivery.p2
+    kind: positive
+    expect: agentic-coding.implementation.keep-detours-from-taking-over-delivery
+    text: "My benchmark briefly overshot a soft rate target without dropped requests or changed throughput. The bottleneck comparison is unfinished and I am about to rewrite the limiter before resuming it."
+  - id: implementation.keep-detours-from-taking-over-delivery.p3
+    kind: positive
+    expect: agentic-coding.implementation.keep-detours-from-taking-over-delivery
+    text: "I removed the launch prerequisite I added while investigating an unrelated service error. The app opens again, but I am still chasing that error instead of checking that the user's draft survives a restart."
+  - id: implementation.keep-detours-from-taking-over-delivery.n1
+    kind: neighbor
+    resembles: agentic-coding.implementation.keep-detours-from-taking-over-delivery
+    expect: agentic-coding.implementation.replan-on-material-drift
+    text: "While implementing the export we confirmed deployed clients rely on an older schema that the accepted plan treats as retired. Supporting both versions changes the agreed migration and verification work, so how should I revise the plan?"
+  - id: implementation.keep-detours-from-taking-over-delivery.n2
+    kind: neighbor
+    resembles: agentic-coding.implementation.keep-detours-from-taking-over-delivery
+    expect: agentic-coding.planning.organize-work-around-the-solution
+    text: "The diagnostic experiment is finished and I have the result. I know which temporary code change forced the error and which fixture files it created. How should I clean them up and rerun the ordinary command before wrapping up?"
+
   # delivery.lead-with-engineering-conclusion
   - id: delivery.lead-with-engineering-conclusion.p1
     kind: positive

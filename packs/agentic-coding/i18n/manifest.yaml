@@ -54,7 +54,7 @@ locales:
       - path: practices/planning/map-plan-to-user-capability.md
         source_digest: sha256:9881fa52e1674d0e9d453b0943e5ae7d32ae625a9c0b55f46d04e91a267b3744
       - path: practices/planning/organize-work-around-the-solution.md
-        source_digest: sha256:a3182673ab31ac25c0f5940b00bfb836b3ef517dd7d35467cc116938b479c5e6
+        source_digest: sha256:47beb3fe0b5ea00391f7ab3af66f6ab0f35b00551bb94b5a546845868419d745
       - path: practices/planning/plan-sufficient-evidence.md
         source_digest: sha256:4cde0393c22c9e18b7332e5c80c30f95288bfc2028499cb87e4173d93d9ba10f
       - path: practices/planning/scale-work-to-risk-and-cost.md
