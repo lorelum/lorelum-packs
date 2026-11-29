@@ -31,6 +31,8 @@ locales:
         source_digest: sha256:c904d8e071db03fc14ee8bb17b18797cf03ee71937d0980ab060ffc0691f3b27
       - path: practices/implementation/justify-added-checks.md
         source_digest: sha256:04c935daec887b55fc24c7bcd013c4a4645f75ef710d9f71d2589d78df546170
+      - path: practices/implementation/keep-detours-from-taking-over-delivery.md
+        source_digest: sha256:bbb53d1faded908458449b6d303ac699b7ded978d43b4858f47ed0ed5a968e9a
       - path: practices/implementation/limit-investigation-to-current-decision.md
         source_digest: sha256:a9edbd70788dec9cea542d2fd6ff914050e664eee84fa91244528c664b00a107
       - path: practices/implementation/make-recovery-behavior-explicit.md
@@ -52,7 +54,7 @@ locales:
       - path: practices/planning/map-plan-to-user-capability.md
         source_digest: sha256:9881fa52e1674d0e9d453b0943e5ae7d32ae625a9c0b55f46d04e91a267b3744
       - path: practices/planning/organize-work-around-the-solution.md
-        source_digest: sha256:8721eade563aa3cb64684550430a37af61c26ea4ed5a59f778dbf8b3ccff7a77
+        source_digest: sha256:47beb3fe0b5ea00391f7ab3af66f6ab0f35b00551bb94b5a546845868419d745
       - path: practices/planning/plan-sufficient-evidence.md
         source_digest: sha256:4cde0393c22c9e18b7332e5c80c30f95288bfc2028499cb87e4173d93d9ba10f
       - path: practices/planning/scale-work-to-risk-and-cost.md

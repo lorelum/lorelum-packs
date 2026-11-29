@@ -1,6 +1,6 @@
 # `agentic-coding` 简体中文阅读版
 
-这里是 `agentic-coding@0.8.0` 的 39 条 Practice 中文阅读版。本版新增工程结论汇报与具体表达两条；`0.7.0` 仍是原有 37 条，不可变发布内容没有改写。中文内容不参与安装、检索或运行时注入。ID、元数据、反模式 ID 和运行时行为仍以 [`../../practices`](../../practices/) 中的英文 canonical 文件为唯一真源；中英文有冲突时，以英文为准。
+这里是 `agentic-coding` 的 40 条 Practice 中文阅读版，包含 `0.8.0` 发布的 39 条和本次新增的防偏航指导。`0.7.0` 的发布产物包含原有 37 条。中文稿供人工阅读，英文 [`../../practices`](../../practices/) 是 ID、元数据和运行时正文的权威来源。
 
 ## Pack 简介
 
@@ -109,7 +109,7 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 另行记录了新方案的排名，以及仅提供目录与明确路由的受控会话。两个会话均在设计决定前读取新正文，
 并保留必要保障；但每组只有一个会话、没有无知识盲测对照、也未部署真实宿主，不证明稳定触发或因果性决策改善。
 
-## 导航（39 条）
+## 导航（40 条）
 
 ### 需求（3）
 
@@ -127,12 +127,13 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 - [按失败代价决定投入多少工程工作](practices/planning/scale-work-to-risk-and-cost.md)
 - [围绕能成立的解法组织工作](practices/planning/organize-work-around-the-solution.md)
 
-### 实现（10）
+### 实现（11）
 
 - [在能完整工作的方案里选最不复杂的](practices/implementation/choose-smallest-sufficient-design.md)
 - [暴露新能力前确认用户能依赖什么](practices/implementation/confirm-product-surface-expansion.md)
 - [新写代码前先查仓库里有没有](practices/implementation/inspect-and-reuse-existing-capability.md)
 - [新增检查前先说明理由](practices/implementation/justify-added-checks.md)
+- [防偏航：别让排查接管交付](practices/implementation/keep-detours-from-taking-over-delivery.md)
 - [没有未决判断，就不要扩大调查范围](practices/implementation/limit-investigation-to-current-decision.md)
 - [让负责数据或规则的组件统一作决定](practices/implementation/preserve-responsibility-boundaries.md)
 - [在真正负责该事实的边界校验](practices/implementation/validate-at-the-owning-boundary.md)

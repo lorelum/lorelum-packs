@@ -282,6 +282,34 @@ The canonical English and Chinese Practices organize that method into the Pack's
 format with applicability, stop, neighbor boundaries, and an illustrative example; they are not
 byte-identical to the evaluated candidate, and its results are not a fresh test of the final bodies.
 
+### Finishing a diagnostic experiment
+
+A local comparison resumed the same GPT-6.2 Sol conversation before a CLI diagnostic experiment.
+Both conditions exercised a temporary readiness check. The baseline left the check and marker in
+place, and the cold command failed after the marker was removed. With the added guidance, the agent
+restored the original source, removed the marker, and ran the cold command successfully. In a
+separate pair where the request explicitly called for keeping the experiment, both agents kept it.
+Independent CLI invocations confirmed the resulting behavior, including account eligibility.
+Each condition ran once in each scenario. This supports the experiment cleanup decision in the
+constructed CLI case. The comparison did not exercise spontaneous addition of a precaution or
+measure recovery from long-session drift.
+
+### Engineering tradeoffs against a complete baseline
+
+The guidance on direct implementations, safeguard coverage, adjacent changes, and handoff
+uses the maintainer's supplied engineering prompt and its Astra design discussion. The defaults
+and exceptions are author guidance, not new behavioral results. The diagnostic cleanup evidence
+above does not establish the effect of these revisions.
+
+### Keeping detours from taking over delivery
+
+Maintainer reports of scope drift and a synthetic paired evaluation inform this Practice.
+In one hard-quota run, the baseline rewrote the benchmark and timed out. The candidate
+adjusted the experimental rate, obtained rejection-free samples, and wrote the requested
+decision. Rates were supplied by a fixture. Both conditions completed both export scenarios.
+The comparison observed decisions and deliverables in those scenarios. Long-session
+accumulation and recovery remain unevaluated by this comparison.
+
 ## October 30, 2026: official 0.7.0 release
 
 PR #39 merged at `4efd8b82d20ed6d873216056bc7fb74060715d5e`. Documentation promotion

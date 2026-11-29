@@ -173,6 +173,8 @@ This Pack is not a workflow engine, task manager, test framework, compactor, aut
 
 ## Release history
 
+- Unreleased: [Keep Detours from Taking Over Delivery](./practices/implementation/keep-detours-from-taking-over-delivery.md) helps recognize when an investigation threatens delivery and resume the original acceptance check.
+- Unreleased: `planning.organize-work-around-the-solution` now compares proposed changes with a direct, complete implementation and checks what additions and shortcuts cost users and maintainers.
 - `0.8.0` adds two engineering communication Practices and revises existing guidance for readability. The earlier `0.7.0` artifact remains unchanged.
 - `0.7.0` adds `context.recommend-session-handoff` and `planning.organize-work-around-the-solution`, with Chinese companions, source attribution, and retrieval fixtures. It preserves the 35-Practice `0.6.0` artifact and separates experience-derived content value from unproven causal gains.
 - `0.6.0` adds `implementation.justify-added-checks` before deciding to add or strengthen safeguards, separates necessity from ownership and combined-path decisions, and carries the validation/evidence/product-surface refinements from PR #38. It contains 35 Practices at `agentic-coding-v0.6.0`. Limited keyword and controlled-session evidence is linked above; semantic quality, stable automatic triggering, and causal decision improvement are not established. Unmerged PR #36 is not included.
