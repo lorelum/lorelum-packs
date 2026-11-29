@@ -4,7 +4,7 @@ anti_patterns:
     id: agentic-coding.planning.process-instead-of-solution
     name: Process instead of a working solution
     severity: warn
-applies_when: the outcome is clear but risk lists, process, capability restrictions, over-specified delegation, or internal metrics are replacing a concrete solution; a plan avoids deciding how the work can succeed, normal behavior is disabled to escape a difficulty, or a delegate's design choices are fixed without an accepted reason
+applies_when: the requested outcome is clear, but a proposed shortcut, prerequisite, abstraction, adjacent cleanup, internal metric, or process could compromise delivery; also when a diagnostic edit changes normal behavior or delegation substitutes fixed decisions for a working solution
 id: agentic-coding.planning.organize-work-around-the-solution
 severity: warn
 stage: planning
@@ -22,28 +22,43 @@ just coding.
 
 ## Guidance
 
-1. Choose a feasible way to achieve the requested change and act on it. Do the work you are
-   responsible for, then use what actually happens to choose the next step. Repeating the goal,
-   listing risks, or arranging a process is not a substitute.
-2. Use facts that can change the choice: existing behavior, state changes, the materials you are
-   working with, domain rules, or accepted decisions. They do not have to fit an input-to-output
-   pipeline. Once you know enough, act. If a necessary fact is missing, get that fact rather than
-   requiring a complete investigation or a comprehensive set of materials first. Decide technical
-   details within your responsibility; bring the user the substantive tradeoffs that only they can
-   decide.
-3. Fix a difficulty where it arises without dropping other required behavior. Give restrictions,
-   checks, delegation, and verification a specific purpose. Do not make a design easier by disabling
-   normal capabilities, making someone else's decisions, or substituting an easier task to
-   demonstrate. Required safety, authorization, and compatibility still apply. If these really
-   cannot coexist with the request, explain what would be lost and offer a feasible alternative,
-   rather than silently leaving work out or claiming success.
-4. Match the approach to the task. Make an exact small edit directly; deliver a decision when the
-   user asked only for analysis; explore when the solution is genuinely unknown. This does not
-   replace domain knowledge, debugging, or professional design methods. It does not require an extra
-   goal statement, flowchart, self-check list, or complete proposal for every task.
+1. **Choose by what the user can actually do.** Follow the relevant use path: can the user start with
+   their existing data and configuration, get the expected result, and keep or recover their work
+   after a failure? Consider upgrade or exit when the change affects it. Do not make users do work
+   the system can do for them, hide failure to save a step, or bypass authorization or safeguards
+   against irreversible loss. If missing information does not affect correctness, proceed without
+   it. If it affects one step, continue any independent work that remains authorized.
+2. **Start from the most direct complete implementation.** Reuse existing capabilities and conventions.
+   Keep the owner of each rule clear. Before adding a layer, persistent state, another execution path,
+   or a dependency, name the current requirement the direct approach misses, the boundary it cannot
+   protect, or the concrete burden the addition removes and for whom. Weigh that against what people
+   will have to maintain, verify, and operate. A green test suite or a familiar pattern is not a reason
+   to add complexity. A smaller diff is not a reason to leave a required responsibility undone.
+3. **Protect the actual gap.** If an existing guarantee covers this operation's object, timing, and
+   scope, reuse it. Otherwise, fill the gap at the boundary that owns the guarantee. A reachable
+   failure with serious consequences can justify protection before any incident. A merely imaginable
+   failure does not justify a gate. Isolate affected items when the rest can continue safely; keep
+   the existing recovery path when it can expose the failure and let the user proceed.
+4. **Change neighboring code only when it affects this delivery.** Trace callers and contracts if
+   the change can alter existing behavior. Keep what callers still rely on, and remove obsolete
+   code only after any required behavior has a new home. Refactor alongside the change when it
+   removes duplication or a concrete regression or maintenance cost introduced by this work.
+   Leave unrelated code alone. Raise serious independent findings separately.
+5. **Check for both excess and omissions before handoff.** What would break, or who would pay more,
+   if an addition were removed? If there is no concrete loss, remove it. Does a shortcut still deliver
+   the agreed result, or does it transfer work or risk to users or maintainers? Restore anything
+   needed to deliver the result. Use the facts already available; where uncertainty could change
+   the choice, verify the behavior that distinguishes the options.
 
-Once the decision has led far enough to determine the next action or deliver the requested result,
-continue the task itself. Do not add a separate compliance document or review round for this rule.
+Take the next step once the relevant facts settle the choice. Make a small, exact edit directly;
+answer an analysis request with the decision. Do not add a report, approval, or test merely to show
+that you followed this Practice.
+
+When a diagnostic experiment requires an edit that deliberately changes normal behavior, treat that
+edit as part of the experiment. Capture the diagnostic result, undo the temporary edit and its
+temporary state, then run the normal path again. Leave the experiment in place only if the user asks
+to keep it or the current task still depends on it. Report what you induced and whether the normal
+path was restored. An independently required check stays in place.
 
 ## Anti-pattern
 
@@ -65,11 +80,10 @@ Make an exact approved edit without extra planning or asking for approval again.
 forward is genuinely unknown, explore the facts that can change the choice, rather than trying to
 collect everything. Required safeguards remain requirements; this rule does not let you bypass them.
 
-`ground-user-goal` identifies the needed result. This Practice addresses how to accomplish it once
-that result is understood. `choose-smallest-sufficient-design` compares the complexity of already
-viable designs; this Practice also applies before any approach has been shown to work.
-`justify-added-checks` decides whether a particular check is worth adding; a working solution may
-instead require a change in behavior, a domain judgment, or a better division of responsibility.
+`ground-user-goal` identifies the needed result. This Practice helps choose and advance a way to
+deliver it. Use `choose-smallest-sufficient-design` for a detailed comparison of viable designs,
+`justify-added-checks` for the need and cost of a specific proposed safeguard, and
+`run-subtractive-review-before-commit` when reviewing a complete diff for unnecessary additions.
 
 ## Example
 
@@ -85,3 +99,8 @@ tool-call content contributes to the estimate and that the known file payload ex
 Existing request validation, authorization, and resource limits remain intact. The agent reports
 what the estimate covers and its approximation limits; it does not claim exact token counts or
 disable supported request content to make the implementation pass.
+
+A report export can read the existing data without an optional category, so missing category
+does not block the export. If the same export can also run as a scheduled job that bypasses
+the interactive route, the route's authorization no longer covers every caller. Keep the
+category optional and enforce access where both paths read the report.
