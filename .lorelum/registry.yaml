@@ -74,3 +74,27 @@ packs:
       - version: 0.1.1
         ref: issue-pr-etiquette-v0.1.1
         path: packs/issue-pr-etiquette
+  - name: code-review
+    description: Review changes in repository context with domain navigation and explicit Practice delivery.
+    releases:
+      - version: 0.1.0
+        ref: code-review-v0.1.0
+        path: packs/code-review
+  - name: backend-engineering
+    description: Make backend decisions about task lifetimes, concurrency, message delivery, LLM usage, optional work, and state transitions.
+    releases:
+      - version: 0.1.0
+        ref: backend-engineering-v0.1.0
+        path: packs/backend-engineering
+  - name: frontend-engineering
+    description: Keep asynchronous UI results with their current owner and bound work on the paths users wait for.
+    releases:
+      - version: 0.1.0
+        ref: frontend-engineering-v0.1.0
+        path: packs/frontend-engineering
+  - name: modern-web-guidance
+    description: Decision-focused practices for using modern web platform capabilities with accessible behavior and appropriate compatibility fallbacks.
+    releases:
+      - version: 0.1.0
+        ref: modern-web-guidance-v0.1.0
+        path: packs/modern-web-guidance

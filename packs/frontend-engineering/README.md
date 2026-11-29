@@ -1,5 +1,7 @@
 # Frontend Engineering
 
+Install from the official Registry with `lore pack install frontend-engineering@0.1.0`.
+
 Two framework-independent Practices for designing and reviewing web, desktop, and terminal interfaces:
 
 | Decision | Practice |

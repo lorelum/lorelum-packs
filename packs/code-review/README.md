@@ -1,6 +1,6 @@
 # Code Review
 
-An unreleased, lightweight Knowledge Pack for reviewing changes in repository context. Its five Practices cover backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.1.0` is a lightweight Knowledge Pack for reviewing changes in repository context. Its five Practices cover backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
@@ -10,18 +10,16 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 ## Use
 
-From the same candidate checkout, install CR into an isolated Store. Install either companion into that same Store when its domain is relevant; neither is required for CR:
+Install from the official Registry. Add either companion to the same Store when its domain is relevant:
 
 ```sh
-lore pack install --path ./packs/code-review --store-root <isolated-store>
-lore pack install --path ./packs/backend-engineering --store-root <isolated-store>
-lore pack install --path ./packs/frontend-engineering --store-root <isolated-store>
+lore pack install code-review@0.1.0
+lore pack install backend-engineering@0.1.0
+lore pack install frontend-engineering@0.1.0
 ```
 
-Pin the checkout revision when evaluating this combination. For React-specific guidance, optionally install `react-web-craft@0.1.1` from the official Registry into the same Store. Reading a navigation Practice does not establish that any companion is installed.
+For isolated evaluation, use the same explicit `--store-root` on each command. For React-specific guidance, optionally install `react-web-craft@0.1.1` into that Store.
 
 Use navigation to identify distinct changed behavior paths, then query for the domain decisions that need guidance using the observed mechanism, without a review-stage filter. Check each match against the repository's actual contracts. Adding a domain Practice does not require editing CR navigation.
 
-This candidate is not registered or released. Installation and retrieval do not prove that a
-reviewer will find real defects. [Sources](./SOURCES.md) records the references used to write the
-Practices.
+[Sources](./SOURCES.md) records the references used to write the Practices.

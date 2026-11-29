@@ -1,8 +1,8 @@
 # Backend Engineering
 
-An unreleased Knowledge Pack for backend engineering decisions. Its Practices apply during design, implementation, and review; use the repository's contracts and actual callers to decide which guidance applies.
+`backend-engineering@0.1.0` covers design, implementation, and review decisions. Use the repository's contracts and actual callers to decide which guidance applies.
 
-For local evaluation, install with `lore pack install --path ./packs/backend-engineering --store-root <isolated-store>`. Query using the actual operation, shared resource, guard, and uncertainty, then read an applicable result with `lore get`. The Pack is not registered or released. Installation and retrieval alone do not establish that an agent uses the guidance or improves review.
+Install from the official Registry with `lore pack install backend-engineering@0.1.0`. Query using the actual operation, shared resource, guard, and uncertainty, then read an applicable result with `lore get`.
 
 ## Practices
 
