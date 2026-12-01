@@ -65,7 +65,7 @@ everyday advice or a mandatory report template.
 `agentic-coding.delivery.claim-only-supported-outcome` decides what the evidence supports;
 `agentic-coding.delivery.report-material-residuals` decides which remaining issues matter. This
 Practice arranges that justified content rather than establishing facts or adding disclosure
-requirements. Use `agentic-coding.delivery.explain-engineering-work-plainly` when the order is clear
+requirements. Use `plain-language.delivery.explain-engineering-work-plainly` when the order is clear
 but the wording still hides the mechanism.
 
 ## Example
@@ -77,6 +77,4 @@ pending when an older save finishes. The focused revision-12 case passes; browse
 unverified." Then explain the revision comparison and give the relevant evidence, without calling
 all autosave behavior verified.
 
-Read the
-[Chinese engineering before-and-after examples](resource:references/engineering-communication.md)
-when comparing a report draft with its source facts. The examples are supplementary, not a template.
+For help checking a rewrite against its source facts, see the separate `plain-language` Pack.

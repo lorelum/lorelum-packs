@@ -1,0 +1,8 @@
+# 说人话
+
+- 读者还得自己猜一个动作和他关心的结果有什么关系时，用[具体动作讲清工程工作](practices/delivery/explain-engineering-work-plainly.md)。
+- 读者要根据已有工作作判断时，把影响这个判断的事实放在一起，见[按读者要做的判断来总结](practices/delivery/summarize-for-the-readers-decision.md)。
+
+中文稿供阅读和审阅，英文正文是运行时来源。
+
+答案和依据已经齐全、只是藏在排查过程后面时，使用 `agentic-coding.delivery.lead-with-engineering-conclusion`。正式发布时，已有 `agentic-coding@0.9.0` 的用户需要同时安装 `plain-language`，并把 `agentic-coding` 升级到移除旧条目的版本。只加新包会让两个“讲清机制”的 ID 同时留在 Store 里。

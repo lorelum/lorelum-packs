@@ -1,0 +1,73 @@
+fixture_set: plain-language-queries
+evaluation_only: true
+description: Standalone retrieval for the two Plain Language Practices. The mixed fixture tests competition with Agentic Coding.
+target_pack: plain-language@0.1.0
+top_k: 3
+queries:
+  # Keep the three explanation positives from Agentic Coding under their original query IDs.
+  - id: delivery.explain-engineering-work-plainly.p1
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "my implementation summary claims cache coherence governance landed, but the reviewer needs to understand that the export worker deletes the previous cached file only after generating the new one"
+  - id: delivery.explain-engineering-work-plainly.p2
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "I know the two refresh requests can overlap, yet the diagnosis says concurrency-induced credential inconsistency; I need to tell the developer how the second response can invalidate the first token without claiming every overlap fails"
+  - id: delivery.explain-engineering-work-plainly.p3
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "the reply begins with the chosen approach but calls it checkpoint convergence, a project nickname the new maintainer does not know; how do I explain the saved revision comparison without re-teaching ordinary database terminology"
+  - id: delivery.explain-engineering-work-plainly.p4
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "The answer says the saved draft shows up after refresh. I follow every sentence. Can you walk me through who saves the draft and how the refreshed page gets it back?"
+  - id: delivery.explain-engineering-work-plainly.p5
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "刚才说两封一样的邮件最后只发了一封，这句话我懂。收到第二次请求的是谁，它看到什么才决定不再发？"
+  - id: delivery.explain-engineering-work-plainly.p6
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "Before you start on the missing receipts, walk me through what you have in mind. What would opening one order tell us about where to look next?"
+  - id: delivery.explain-engineering-work-plainly.p7
+    kind: positive
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "还是没跟上。你说要看两份记录，拿一次付款给我讲讲，你会看哪两条、看完能知道什么？"
+
+  - id: delivery.summarize-for-the-readers-decision.p1
+    kind: positive
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "Can you go over the import trial again? I can read the numbers, but I still can't tell whether we are better off keeping the old importer."
+  - id: delivery.summarize-for-the-readers-decision.p2
+    kind: positive
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "Put together a note for Monday's maintainer. They weren't on this thread and need to pick up the unfinished release check."
+  - id: delivery.summarize-for-the-readers-decision.p3
+    kind: positive
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "把这轮压测再捋一遍吧。两套新配置的耗时我看懂了，但我得判断要不要换掉线上那套。"
+  - id: delivery.summarize-for-the-readers-decision.p4
+    kind: positive
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "把这单整理一下给下周接班的人。他没参与排查，得知道哪些已经验过、剩下什么、做到哪一步可以收工。"
+
+  - id: delivery.summarize-for-the-readers-decision.n1
+    kind: neighbor
+    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "I already know the release check passed and have the notes. Just tell me why the second tab sees the edit after the timer goes off. Where does the new value come from?"
+  - id: delivery.summarize-for-the-readers-decision.n2
+    kind: neighbor
+    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.explain-engineering-work-plainly
+    text: "结论我已经拿到了。别把上面的结果再列一遍，给我讲讲为什么旧页面点保存会被拒绝，究竟是谁比了哪两个值？"
+  - id: delivery.explain-engineering-work-plainly.recap-neighbor
+    kind: neighbor
+    resembles: plain-language.delivery.explain-engineering-work-plainly
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "I understand how the queue sends retries now. Please give me a fresh recap of the trial that makes it clear which runs had a comparison and which are still pending."
+  - id: delivery.explain-engineering-work-plainly.handoff-neighbor
+    kind: neighbor
+    resembles: plain-language.delivery.explain-engineering-work-plainly
+    expect: plain-language.delivery.summarize-for-the-readers-decision
+    text: "保存的流程已经讲清楚了。请写一段转发给接手的同事，让他知道自己要接哪部分、昨天验到了哪一步。"

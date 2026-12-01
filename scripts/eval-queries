@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate agentic-coding retrieval queries against an installed Pack by looping the
+"""Evaluate retrieval fixtures against installed Packs by looping the
 lore CLI (query / pack list / index status / index build / index operation).
 
 This is a repository-side evaluation harness, not a Lorelum validator and not a Pack
@@ -48,7 +48,7 @@ def _now() -> str:
 
 def run_lore(lore: str, args: list, store_root: str | None, timeout: float) -> dict:
     """Run one lore CLI invocation and return {"ok", "data"/"error", "exit", "raw"}."""
-    cmd = [lore]
+    cmd = [lore, "--json"]
     if store_root:
         cmd += ["--store-root", store_root]
     cmd += args
@@ -89,6 +89,12 @@ def load_fixtures(path: str) -> dict:
         doc = yaml.safe_load(fh)
     if not isinstance(doc, dict) or not isinstance(doc.get("queries"), list):
         raise ValueError(f"{path}: expected a top-level 'queries' list")
+    comparisons = doc.get("comparison_packs", [])
+    primary = doc.get("target_pack", "agentic-coding").split("@", 1)[0]
+    if (not isinstance(comparisons, list)
+            or any(not isinstance(name, str) or not name or "@" in name for name in comparisons)
+            or primary in comparisons or len(set(comparisons)) != len(comparisons)):
+        raise ValueError(f"{path}: comparison_packs must contain distinct Pack names other than {primary}")
     ids, texts = set(), set()
     for q in doc["queries"]:
         for field in ("id", "kind", "expect", "text"):
@@ -173,7 +179,7 @@ def discipline_violations(queries: list, practices: list) -> list:
 
 
 def partition_queries(queries: list, installed_ids: set) -> tuple[list, list]:
-    """Split into runnable and skipped (targets a Practice absent from this Pack version)."""
+    """Split into runnable and skipped using the declared Packs' installed IDs."""
     runnable, skipped = [], []
     for q in queries:
         targets = {q["expect"]} if q["kind"] == "positive" else {q["expect"], q["resembles"]}
@@ -280,14 +286,16 @@ def compute_metrics(results: list, top_k: int) -> dict:
     trap_top1 = rate(neighbors, lambda r: r["hits"] and r["hits"][0] == r["resembles"])
 
     confusion = defaultdict(lambda: defaultdict(int))
+    mistakes = defaultdict(int)
     for r in neighbors:
         actual = r["hits"][0] if r["hits"] else "(no result)"
         confusion[r["resembles"]][actual] += 1
-    confused_pairs = []
-    for resembles, cols in confusion.items():
-        for actual, count in cols.items():
-            if actual != r_expect(neighbors, resembles):
-                confused_pairs.append({"resembles": resembles, "actual_top1": actual, "count": count})
+        if actual != r["expect"]:
+            mistakes[r["resembles"], actual] += 1
+    confused_pairs = [
+        {"resembles": resembles, "actual_top1": actual, "count": count}
+        for (resembles, actual), count in mistakes.items()
+    ]
     confused_pairs.sort(key=lambda p: -p["count"])
 
     per_practice = {}
@@ -305,13 +313,6 @@ def compute_metrics(results: list, top_k: int) -> dict:
         "per_practice_positives": practice_rows,
         "errored_queries": errors,
     }
-
-
-def r_expect(neighbors: list, resembles: str) -> str | None:
-    for r in neighbors:
-        if r["resembles"] == resembles:
-            return r["expect"]
-    return None
 
 
 def compare_baseline(current: list, baseline_results: list, top_k: int) -> dict:
@@ -340,8 +341,11 @@ def render_report(run: dict) -> str:
     lines.append("")
     lines.append(f"- Generated: {run['generated']}  |  lore {run.get('lore_version', '?')}  |  mode(s): {', '.join(run['requested_modes'])}  |  top-k threshold: {run['top_k']}")
     lines.append(f"- Store: {run.get('store_root') or 'user-level default'}  |  Queries: {run['totals']['runnable']} runnable, {run['totals']['skipped']} skipped")
+    if run.get("comparison_packs"):
+        comparisons = ", ".join(f"{p['name']}@{p['version']}" for p in run["comparison_packs"])
+        lines.append(f"- Comparison Packs: {comparisons}")
     if run.get("skipped"):
-        lines.append(f"- Skipped (Practice not in this Pack version): {len(run['skipped'])}")
+        lines.append(f"- Skipped (Practice not in the declared Packs): {len(run['skipped'])}")
     coverage = run.get("coverage") or {}
     if coverage.get("uncovered"):
         lines.append(f"- Coverage gap: {len(coverage['uncovered'])} installed Practice(s) have no positive queries: "
@@ -376,6 +380,20 @@ def render_report(run: dict) -> str:
                      f"trap top-1 (query selects the Practice it resembles) {fmt_rate(nb['trap_top1_rate'])}")
         if m["errored_queries"]:
             lines.append(f"- Query errors: {len(m['errored_queries'])} ({', '.join(m['errored_queries'][:5])}...)")
+        if run.get("comparison_packs"):
+            lines.extend(["", f"Observed ranks (up to {run['fetch_k']} results fetched per query):", "",
+                          "| query | expected (rank) | resembles (rank) | actual top-1 |",
+                          "|---|---|---|---|"])
+            for r in section["results"]:
+                hits = r["hits"]
+                rival = r.get("resembles")
+                rival_cell = "—"
+                if rival:
+                    rank = hits.index(rival) + 1 if rival in hits else "absent"
+                    rival_cell = f"`{short(rival)}` ({rank})"
+                actual = "query error" if r["error"] else (short(hits[0]) if hits else "no result")
+                lines.append(f"| `{r['id']}` | `{short(r['expect'])}` ({r['hit_rank'] or 'absent'}) "
+                             f"| {rival_cell} | `{actual}` |")
         missed = [
             r for r in section["results"]
             if r["kind"] == "positive" and not r["error"] and not (r["hit_rank"] is not None and r["hit_rank"] <= run["top_k"])
@@ -430,7 +448,7 @@ def main() -> int:
     ap.add_argument("--lore", default="lore")
     ap.add_argument("--limit", type=int, default=None, help="run only the first N queries (smoke runs)")
     ap.add_argument("--semantic-timeout", type=int, default=600, help="seconds to wait for semantic index readiness")
-    ap.add_argument("--require-coverage", action="store_true", help="fail if any installed Practice has no positive queries")
+    ap.add_argument("--require-coverage", action="store_true", help="fail if any Practice in the target Pack has no positive queries")
     ap.add_argument("--check-discipline", action="store_true", help="fail if any query shares a 4+-word run with an installed Practice's title/applies_when (quotation matches prove nothing)")
     ap.add_argument("--min-top3", type=float, default=None, metavar="RATE", help="gate: minimum positive top-3 hit rate (0-1) for each evaluated mode; defaults to the fixture's min_top3 when present. Exit 1 below it; degraded modes are reported as not evaluated")
     args = ap.parse_args()
@@ -454,7 +472,11 @@ def main() -> int:
         print(f"error: cannot run lore CLI at '{args.lore}'", file=sys.stderr)
         return 1
 
-    doc = load_fixtures(args.fixtures)
+    try:
+        doc = load_fixtures(args.fixtures)
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     print(f"fixtures: {doc['fixture_set']} — {len(doc['queries'])} queries (top_k hint {doc.get('top_k')})")
 
     if args.store_root:
@@ -467,12 +489,21 @@ def main() -> int:
     pack = installed_pack_details(lore, pack_name, args.store_root)
     installed_ids = set(pack["practice_ids"])
     print(f"pack: {pack['name']}@{pack['version']} — {len(installed_ids)} practices installed")
-
-    runnable, skipped = partition_queries(doc["queries"], installed_ids)
+    comparisons = [
+        installed_pack_details(lore, name, args.store_root)
+        for name in doc.get("comparison_packs", [])
+    ]
+    for comparison in comparisons:
+        print(f"comparison pack: {comparison['name']}@{comparison['version']}")
+    comparison_ids = {pid for comparison in comparisons for pid in comparison["practice_ids"]}
+    runnable, skipped = partition_queries(doc["queries"], installed_ids | comparison_ids)
     if skipped:
-        print(f"skipping {len(skipped)} queries whose target Practice is not in this Pack version:")
+        print(f"{len(skipped)} queries reference Practices absent from the declared Packs:")
         for s in skipped:
             print(f"  - {s['id']}: {s['reason']}")
+        if comparisons:
+            print("error: all queries in a mixed fixture must be runnable", file=sys.stderr)
+            return 1
     if not runnable:
         print("error: no runnable queries for this Pack", file=sys.stderr)
         return 1
@@ -494,7 +525,8 @@ def main() -> int:
 
     discipline = None
     if args.check_discipline:
-        violations = discipline_violations(doc["queries"], pack.get("practices", []))
+        catalog = [practice for installed in [pack, *comparisons] for practice in installed["practices"]]
+        violations = discipline_violations(doc["queries"], catalog)
         discipline = {"checked": True, "violations": len(violations)}
         if violations:
             print(f"discipline: {len(violations)} query/practice restatement(s):")
@@ -554,6 +586,7 @@ def main() -> int:
         "fixture_set": doc["fixture_set"],
         "fixtures_path": os.path.normpath(args.fixtures),
         "pack": {"name": pack["name"], "version": pack["version"], "practice_count": len(installed_ids)},
+        "comparison_packs": [{"name": p["name"], "version": p["version"]} for p in comparisons],
         "lore_version": lore_version,
         "store_root": os.path.normpath(args.store_root) if args.store_root else None,
         "requested_modes": requested,

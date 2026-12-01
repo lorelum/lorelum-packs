@@ -4,6 +4,7 @@ This repository is the official public catalog for installable Lorelum Knowledge
 
 ## Catalog
 
+- [`plain-language`](./packs/plain-language/README.md) — unreleased Practices for presenting a plan, explaining engineering work when a reader cannot follow, and preparing a recap or handoff with the context needed to act.
 - [`code-review@0.1.0`](./packs/code-review/README.md) — five Practices and explicit guidance delivery. The host supplies review scope and repository evidence tools and verifies the requested reviewer before dispatch.
 - [`backend-engineering@0.1.0`](./packs/backend-engineering/README.md) — six Practices for task lifetimes, concurrency, delivery, LLM usage, side effects, and state writes.
 - [`frontend-engineering@0.1.0`](./packs/frontend-engineering/README.md) — two framework-independent Practices for asynchronous result ownership and interaction cost.
@@ -106,6 +107,21 @@ python scripts/eval-queries --mode keyword --require-coverage --min-top3 0.90 \
   --ensure-install agentic-coding@0.7.0 --store-root tmp/eval-store \
   --baseline fixtures/agentic-coding/baselines/<previous-release>.json
 ```
+
+The standalone Plain Language fixture covers both entries. The mixed fixture declares `agentic-coding` in `comparison_packs` so the runner checks both catalogs and queries one Store containing both candidates. It fails if a declared neighbor is missing. Install the two **local source directories** when running the mixed fixture. The published `agentic-coding@0.9.0` still contains the pre-migration explanation.
+
+```sh
+lore pack install --path packs/plain-language --store-root tmp/plain-solo
+python scripts/eval-queries --fixtures fixtures/plain-language/queries.yaml --mode both \
+  --store-root tmp/plain-solo --check-discipline --require-coverage --out tmp/plain-solo.json
+
+lore pack install --path packs/plain-language --store-root tmp/plain-mixed
+lore pack install --path packs/agentic-coding --store-root tmp/plain-mixed
+python scripts/eval-queries --fixtures fixtures/plain-language/queries-mixed.yaml --mode both \
+  --store-root tmp/plain-mixed --check-discipline --out tmp/plain-mixed.json --report tmp/plain-mixed.md
+```
+
+The [2026-12-01 split evaluation](fixtures/plain-language/baselines/split-2026-12-01.md) records each query's observed rank, including misses in both modes.
 
 ### Updating the query set
 

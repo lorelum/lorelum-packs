@@ -10,7 +10,7 @@
 
 - [实际输入、输出、正文标识及检索原始记录](./engineering-communication-2026-11-02.json)
 - [工程场景与行为预期](../workflows.yaml)
-- [人工编写的前后对照材料](../../../packs/agentic-coding/references/engineering-communication.md)不是模型输出，勿与本记录混淆。
+- [人工编写的前后对照材料](../../../packs/plain-language/references/engineering-communication.md)不是模型输出，勿与本记录混淆。
 
 调用请求使用 `default` 模型角色；执行时配置将其指向 `openai/gpt-6.1-sol:medium`。返回接口未暴露独立的后端模型身份，不能把配置值说成已独立确认的实际模型。
 

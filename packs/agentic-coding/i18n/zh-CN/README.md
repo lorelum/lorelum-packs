@@ -1,6 +1,6 @@
 # `agentic-coding` 简体中文阅读版
 
-这里是 `agentic-coding@0.9.0` 的 40 条 Practice 中文阅读版。本版新增防偏航指导，并更新工程取舍与诊断收尾指导。中文稿供人工阅读，英文 [`../../practices`](../../practices/) 是 ID、元数据和运行时正文的权威来源。
+当前工作树包含 39 条 Practice 中文阅读稿。已发布的 `agentic-coding@0.9.0` 仍包含原来的 40 条。中文稿供人工阅读，英文是运行时正文的权威来源。
 
 ## Pack 简介
 
@@ -15,11 +15,13 @@
 ## 0.8.0：向开发者讲清工程结论
 
 - [先把工程结论告诉开发者](practices/delivery/lead-with-engineering-conclusion.md)：先说排查结论、方案建议、实现结果或实际进度，把决定下一步的重要限制放在旁边，再给理由和证据。
-- [用具体动作讲清工程工作](practices/delivery/explain-engineering-work-plainly.md)：说出组件做了什么、为什么有用，不用“机制落地”“生命周期闭环”等标签代替解释；保留准确术语、原文和不确定性。
+- [用具体动作讲清工程工作](../../../plain-language/i18n/zh-CN/practices/delivery/explain-engineering-work-plainly.md) 已迁入独立的 `plain-language` Pack。
+
+已发布的 `0.9.0` 仍提供旧 ID。正式切换时，需要把 Agentic Coding 升到移除旧条目的版本，并安装 Plain Language，才能只保留一份机制解释。“先把工程结论告诉开发者”继续归 Agentic Coding。
 
 领域仅限软件工程协作，不是生活问答。已有的完成声明与遗留问题规则仍分别决定“可以声称什么”和“哪些问题必须报告”，这两条不替代它们，也不强制每次回复套模板。
 
-先看[中文工程改写对照](../../references/engineering-communication.md)，包括并发刷新、索引取舍、未确认的超时原因和一句话范围答复。示例事实均为构造；[首批效果记录](../../../../fixtures/agentic-coding/baselines/engineering-communication-2026-11-02.md)另列当时实际生成的回答及限制，不代表后续全库改稿的效果。
+先看[中文工程改写对照](../../../plain-language/references/engineering-communication.md)，包括并发刷新、索引取舍、未确认的超时原因和一句话范围答复。示例事实均为构造；[首批效果记录](../../../../fixtures/agentic-coding/baselines/engineering-communication-2026-11-02.md)另列当时实际生成的回答及限制，不代表后续全库改稿的效果。
 
 ## 0.7.0：把工作经验落到具体判断
 
@@ -109,7 +111,7 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 另行记录了新方案的排名，以及仅提供目录与明确路由的受控会话。两个会话均在设计决定前读取新正文，
 并保留必要保障；但每组只有一个会话、没有无知识盲测对照、也未部署真实宿主，不证明稳定触发或因果性决策改善。
 
-## 导航（40 条）
+## 导航（39 条）
 
 ### 需求（3）
 
@@ -159,12 +161,11 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 - [提交前删掉没有必要的改动](practices/review/run-subtractive-review-before-commit.md)
 - [按审查意见改代码前先确认它成立](practices/review/validate-findings-before-action.md)
 
-### 交付与工程汇报（4）
+### 交付与工程汇报（3）
 
 - [完成声明只说证据证明的部分](practices/delivery/claim-only-supported-outcome.md)
 - [只报告会改变接收方决策的剩余问题](practices/delivery/report-material-residuals.md)
 - [先把工程结论告诉开发者](practices/delivery/lead-with-engineering-conclusion.md)
-- [用具体动作讲清工程工作](practices/delivery/explain-engineering-work-plainly.md)
 
 ### 纠正（1）
 
