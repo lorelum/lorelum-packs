@@ -46,7 +46,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = "eval-decisions-run/1"
 DIRECTIONS = ("moved-toward", "no-change", "harmful")
-CATALOG_FIXTURE_SETS = {"agentic-coding-practice-catalog"}
+CATALOG_FIXTURE_SETS = {"agentic-coding-practice-catalog", "plain-language-practice-catalog"}
 WORKFLOW_FIXTURE_SETS = {"agentic-coding-workflows"}
 
 
@@ -56,7 +56,7 @@ def fail(message: str, code: int = 2) -> None:
 
 
 def run_lore(lore: str, args: list, store_root: str | None, timeout: int) -> dict:
-    cmd = [lore]
+    cmd = [lore, "--json"]
     if store_root:
         cmd += ["--store-root", store_root]
     cmd += args

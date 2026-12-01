@@ -1,6 +1,6 @@
 # Agentic Coding
 
-The `agentic-coding@0.9.0` Pack contains 40 decision-focused Practices for AI agents doing software engineering. This release adds guidance on resuming delivery after a detour and revises how to choose a complete implementation.
+The working tree contains 39 Practices. The published `agentic-coding@0.9.0` artifact remains unchanged.
 
 Canonical English · [简体中文](./i18n/zh-CN/README.md)
 
@@ -29,9 +29,9 @@ The Practices cover requirements, planning, implementation, testing, verificatio
 - [Give the Developer the Conclusion First](./practices/delivery/lead-with-engineering-conclusion.md)
   puts the diagnosis, recommendation, result, or actual progress before the investigation history,
   with the limitation that changes the developer's next decision beside it.
-- [Explain Engineering Work with Concrete Actions](./practices/delivery/explain-engineering-work-plainly.md)
-  replaces labels such as "the lifecycle is closed" with what a component does and why it matters.
-  Keep useful technical terms, exact literals, and uncertainty.
+- [Explain Engineering Work with Concrete Actions](../plain-language/practices/delivery/explain-engineering-work-plainly.md) has moved to the independent `plain-language` Pack.
+
+The published `0.9.0` still provides the explanation under its old ID. At release, upgrade to the Agentic Coding version that removes it and install Plain Language to keep one copy. Give the Developer the Conclusion First stays in Agentic Coding.
 
 These are software engineering collaboration Practices, not general everyday advice. They organize
 and explain a supported answer; `claim-only-supported-outcome` still decides claim scope and
@@ -39,7 +39,7 @@ and explain a supported answer; `claim-only-supported-outcome` still decides cla
 decisions with nicer wording. Short replies need no template; complex judgments retain the
 conditions, evidence, and counterevidence that determine the answer.
 
-Start with the [Chinese before-and-after examples](./references/engineering-communication.md):
+Start with the [Chinese before-and-after examples](../plain-language/references/engineering-communication.md):
 token-refresh results, an index tradeoff, an unconfirmed timeout cause, and a one-line change-scope
 answer. Their facts are constructed. The [effect record](../../fixtures/agentic-coding/baselines/engineering-communication-2026-11-02.md)
 shows actual generated engineering replies and keeps usability observations separate from search.

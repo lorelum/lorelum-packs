@@ -4,7 +4,7 @@
 
 **主要观察：**结论和验证边界有时更早出现；基线本来就清楚的场景，差异不大。辅助组也仍有重复和略显生硬的句子，不能据此宣称普遍更好。
 
-- [测试集：问题、事实与检查点](../communication-showcase.yaml)
+- [测试集：本次运行使用的问题、事实与检查点](https://github.com/lorelum/lorelum-packs/blob/agentic-coding-v0.9.0/fixtures/agentic-coding/communication-showcase.yaml)
 - [原始记录：完整输入、系统指令、输出、正文快照及调用错误](./communication-showcase-2026-11-02.json)
 
 | 案例 | 观察，不是自动评分 |

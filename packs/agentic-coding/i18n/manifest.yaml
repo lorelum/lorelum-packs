@@ -17,10 +17,8 @@ locales:
         source_digest: sha256:8c25ad016ff251f83c7949f07e091781b60c4feef15c457211d28f3284ce3974
       - path: practices/delivery/claim-only-supported-outcome.md
         source_digest: sha256:5eb069addb79860edf15956960177bfea8a47b759074b2311d04447faf315b69
-      - path: practices/delivery/explain-engineering-work-plainly.md
-        source_digest: sha256:5c43947f82d27563e67c9648ec84e739ea62f218bde7cce79b1b01a3db29822a
       - path: practices/delivery/lead-with-engineering-conclusion.md
-        source_digest: sha256:728f4d418c7f0bb4549a09d43ceeab3c0d89c30a92ebf13c31cf404c3d96f871
+        source_digest: sha256:429b54a260dc8d6821fc65416bc9d6f77ddac3c4f2e3bfa48055b024671d9841
       - path: practices/delivery/report-material-residuals.md
         source_digest: sha256:948fa63739efd5b4f6a9f7bea0b435c58323a836be80e3354c6240d7a41f88cf
       - path: practices/implementation/choose-smallest-sufficient-design.md

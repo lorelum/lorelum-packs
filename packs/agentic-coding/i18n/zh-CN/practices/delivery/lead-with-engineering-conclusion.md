@@ -28,10 +28,10 @@
 `agentic-coding.delivery.claim-only-supported-outcome`
 决定证据能支持什么结论；`agentic-coding.delivery.report-material-residuals`
 决定哪些遗留问题需要报告。本条只组织这些已有依据的内容，不替代事实判断，也不增加披露要求。顺序已经清楚、措辞却遮住了实现机制时，用
-`agentic-coding.delivery.explain-engineering-work-plainly`。
+`plain-language.delivery.explain-engineering-work-plainly`。
 
 ## 示例
 
 草稿写“先跟踪保存响应，再修改状态处理，最后检查保存”。实际观察是：第 12 版的保存响应回来时，第 12 版之后的新编辑仍保持待保存；浏览器刷新路径尚未检查。先说：“旧保存完成时，新编辑现在仍会保持待保存。第 12 版的针对性用例通过，浏览器刷新还没验证。”再解释版本比较和对应证据，不把这些结果说成自动保存的所有行为都已验证。
 
-需要把汇报草稿与事实逐项对照时，阅读[中文工程改写示例](resource:references/engineering-communication.md)。示例是补充材料，不是模板。
+需要把改写与原始事实逐项对照时，参阅独立的 `plain-language` Pack。

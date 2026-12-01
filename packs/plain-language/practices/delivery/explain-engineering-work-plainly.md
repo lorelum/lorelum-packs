@@ -1,30 +1,33 @@
 ---
 anti_patterns:
   - description: Replacing an explanation of what the code does with abstract engineering labels, unexplained project shorthand, or polished claims that hide the actual mechanism and its limits.
-    id: agentic-coding.delivery.labels-instead-of-mechanism
+    id: plain-language.delivery.labels-instead-of-mechanism
     name: Labels instead of an engineering explanation
     severity: warn
-applies_when: an agent's engineering explanation or work report uses abstract labels, project jargon, or tangled sentences that prevent a developer from understanding what the code does, why a change helps, or what remains uncertain
-id: agentic-coding.delivery.explain-engineering-work-plainly
+applies_when: the reader needs to understand how or why something happens, what a proposed action would change, or what it means for them, and the connection is implicit in the question or the explanation so far
+id: plain-language.delivery.explain-engineering-work-plainly
 severity: warn
 stage: delivery
 tech_stack:
-  - agentic-coding
+  - plain-language
 title: Explain Engineering Work with Concrete Actions
 ---
 
 ## When to apply
 
-Use this when a developer can read the report but still cannot tell what the code does, why the
-change helps, or what remains unknown. Explain which component acts, what it changes, and what
-happens as a result. Keep technical terms that express a useful distinction, explaining unfamiliar
-project shorthand where needed. A shorter slogan is not a clearer explanation.
+Before replying, consider what the reader is trying to understand and what they would still have to
+guess. If the missing link is between an action and its effect, explain it in terms the reader can
+recognize. A follow-up can reveal the gap simply by shifting the focus to a different person, step,
+or outcome. Use that focus even when every term in the previous answer was familiar.
 
 ## Guidance
 
 1. Replace labels such as "coordination landed" or "the lifecycle is closed" with what actually
    happens: which component reads, writes, waits for, rejects, or returns what, and how that changes
    behavior. Name the responsible component when it is known; do not invent a cause or owner.
+   For planned work, start with the user's goal. Say what you intend to do and why that step helps.
+   When the next step depends on a check, describe what you might see and how that would change your
+   next move. The reader should be able to tell what they are being asked to agree to.
 2. Explain for this reader. Keep useful terms such as transaction, token, revision, or rollback.
    Explain an unfamiliar abbreviation or project name where it first matters, without teaching a
    specialist common basics. Keep code, paths, commands, quoted errors, and source destinations
@@ -67,6 +70,9 @@ exact specifications, quotations, and requested output schemas intact. This Prac
 to developers, not a broad rewrite of code, comments, documentation, or existing Practices. It does
 not require fixed sentence lengths, a vocabulary blacklist, or an AI-detector target.
 
+For a summary or handoff where the reader needs context or a comparison to act, use
+`plain-language.delivery.summarize-for-the-readers-decision`.
+
 Use `agentic-coding.delivery.lead-with-engineering-conclusion` when understandable sentences bury
 the answer. `agentic-coding.delivery.claim-only-supported-outcome` and
 `agentic-coding.delivery.report-material-residuals` still decide the supported result and required
@@ -75,11 +81,20 @@ writing reusable Practices, not reporting the current engineering task.
 
 ## Example
 
+Suppose a user asks what you will check before changing a form that loses edits. “I'll investigate
+the save flow” gives them little to judge. Try “I'll type a new name, click Save, and look at the
+request the browser sends. If the new name is missing there, I'll inspect the form. If it's present,
+I'll check what the server stored.” Both outcomes are still open when you present the plan.
+
 The source says a worker retains the highest locally edited revision and advances the saved revision
 only to the acknowledged revision. Instead of "the persistence lifecycle now converges," write "When
 revision 12 finishes saving, the worker marks revision 12 as saved. Edits from revision 13 stay
 pending." Do not turn that mechanism into a guarantee that crashes or multi-device edits are handled
 when those cases have not been established.
+
+"The page keeps your changes" uses everyday words but leaves out how. If the editor writes a draft
+to this browser's storage and reads it when the page opens, say so. That explains why a reload in
+the same browser restores the text. It leaves recovery on another device an open question.
 
 Read the
 [Chinese engineering before-and-after examples](resource:references/engineering-communication.md)

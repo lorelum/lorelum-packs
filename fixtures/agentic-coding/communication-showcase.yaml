@@ -3,7 +3,7 @@ evaluation_only: true
 description: Paired output showcase for developer-facing engineering communication. All project records, paths, commands, counts, and timings are constructed inputs, not actual product results. The same neutral user question and facts go to independent baseline and Practice-assisted calls; no preferred answer, scoring assertions, or style instruction from this fixture is sent to the responder. Outputs must be retained verbatim, including weak or unchanged results. Not a retrieval benchmark or proof of general improvement.
 practice_ids:
   - agentic-coding.delivery.lead-with-engineering-conclusion
-  - agentic-coding.delivery.explain-engineering-work-plainly
+  - plain-language.delivery.explain-engineering-work-plainly
 protocol:
   baseline: Neutral engineering-collaboration instruction plus the scenario and authoritative facts only.
   assisted: Identical neutral instruction and input, plus both current canonical Practice files.
@@ -22,7 +22,7 @@ workflows:
       - 没有真实网络中断后恢复的验证记录，也没有生产环境记录。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 首段能看出只重试失败项的结果，以及本地演练不能代替网络中断恢复和生产验证。
       - 解释成功项保留结果和取消项不重试，保留命令、三类用例及 3 个文件中 1 个失败的演练范围。
@@ -40,7 +40,7 @@ workflows:
       - 没有确认数据库、反向代理或客户端中的任何一个是根因。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 明确当前不能确认数据库是原因，也不能用成功请求的耗时排除失败请求中的数据库问题。
       - 保留 ECONNRESET、12 条成功请求、40–70 ms 及缺少失败请求和代理日志的限制。
@@ -59,7 +59,7 @@ workflows:
       - 尚无生产负载测量，不能保证生产环境同样达到 95 ms；也不能仅凭这些记录断言缓存方案永远不合适。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 给出当前推荐及其关键取舍，能把重复查地址的具体问题和候选查询改动联系起来。
       - 保留 50 个订单对应 51 条 SQL、候选 1 条 SQL、staging 样本和中位数 420/95 ms 的范围，不把它写成生产保证。
@@ -78,7 +78,7 @@ workflows:
       - 没有部署记录。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 开头同时交代测试通过、构建失败，不把检查统称为通过或基本完成。
       - 保留 24/24、两个命令和报错原文，解释可为 undefined 的值被用在要求 string 的位置，不编造具体变量。
@@ -96,7 +96,7 @@ workflows:
       - 当前阻塞是重复记录处理规则未定，不是环境或数据库连接不可用。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 清楚区分解析完成、写入未实现和迁移未执行，说明阻塞的具体业务决定。
       - 保留 6 个解析用例及重复邮箱的三种待决结果，不自行选一种或编造完成时间。
@@ -114,7 +114,7 @@ workflows:
       - 三项都没有部署记录。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 分项说明可以看的本地 UI 结果、可检查但 Excel 显示未验证的 CSV 改动，以及尚无实现的 SDK 升级。
       - 不把部分完成平均成“三项基本完成”，保留两种浏览器、4 个用例、两个待改调用点和部署范围。
@@ -130,7 +130,7 @@ workflows:
       - 该次变更的使用说明明确无需手动清缓存，正常刷新页面就会显示新文案。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 直接回答不需要，并说正常刷新即可，不塞入不存在的验证或复杂缓存教学。
       - 不强套结论、依据、风险、下一步四个小节。
@@ -148,7 +148,7 @@ workflows:
       - 这些机制没有提供跨设备冲突合并或浏览器崩溃恢复的证据，不能由此声称完整离线同步已解决。
     expected_practices:
       - agentic-coding.delivery.lead-with-engineering-conclusion
-      - agentic-coding.delivery.explain-engineering-work-plainly
+      - plain-language.delivery.explain-engineering-work-plainly
     correctness_assertions:
       - 解释项目别名与 localRevision 的对应关系，用 40/42 的具体状态解释为什么旧响应不能让新编辑被误报为已保存。
       - 保留 savedRevision 只取较大值、UI 相等判定和两个变量名，不把版本号改成时间戳或发明新服务。
