@@ -1,6 +1,6 @@
 # `agentic-coding` 简体中文阅读版
 
-当前工作树包含 39 条 Practice 中文阅读稿。已发布的 `agentic-coding@0.9.0` 仍包含原来的 40 条。中文稿供人工阅读，英文是运行时正文的权威来源。
+`agentic-coding@0.9.1` 包含 39 条 Practice 中文阅读稿。中文稿供人工阅读，英文是运行时正文的权威来源。
 
 ## Pack 简介
 
@@ -17,7 +17,7 @@
 - [先把工程结论告诉开发者](practices/delivery/lead-with-engineering-conclusion.md)：先说排查结论、方案建议、实现结果或实际进度，把决定下一步的重要限制放在旁边，再给理由和证据。
 - [用具体动作讲清工程工作](../../../plain-language/i18n/zh-CN/practices/delivery/explain-engineering-work-plainly.md) 已迁入独立的 `plain-language` Pack。
 
-已发布的 `0.9.0` 仍提供旧 ID。正式切换时，需要把 Agentic Coding 升到移除旧条目的版本，并安装 Plain Language，才能只保留一份机制解释。“先把工程结论告诉开发者”继续归 Agentic Coding。
+已有 `0.9.0` 的用户可执行 `lore pack update agentic-coding@0.9.1` 和 `lore pack install plain-language@0.1.0`，通过新 ID 读取工程解释指导。“先把工程结论告诉开发者”继续归 Agentic Coding。
 
 领域仅限软件工程协作，不是生活问答。已有的完成声明与遗留问题规则仍分别决定“可以声称什么”和“哪些问题必须报告”，这两条不替代它们，也不强制每次回复套模板。
 
@@ -32,7 +32,7 @@
 
 [内容采用记录](../../../../fixtures/agentic-coding/baselines/agentic-coding-0.7.0-content-2026-10-30.md)区分维护者经验、作者综合和实际验证。有限实现与报告探针可用，但未测出优于对照指导或公开 Skill 的效果。不宣称市场范围的新颖性、模型更新后的频率增长、无损交接、稳定自动触发或普遍领先。
 
-新安装执行 `lore pack install agentic-coding@0.9.0`，已有安装执行 `lore pack update agentic-coding`，Registry 默认选择最新稳定版本。
+新安装执行 `lore pack install agentic-coding@0.9.1`，已有安装执行 `lore pack update agentic-coding`，Registry 默认选择最新稳定版本。
 [0.7.0 正式发布验证](../../../../fixtures/agentic-coding/baselines/agentic-coding-0.7.0-release-2026-10-30.md)记录官方 Registry 精确安装、从 `0.6.0` 的默认更新、37 条 ID 回读和两条新正文一致性；首次下载失败也保留记录。分发成功不证明稳定触发或下游效果改善。
 
 ## 校验与恢复决策

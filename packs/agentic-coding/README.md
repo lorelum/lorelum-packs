@@ -1,6 +1,6 @@
 # Agentic Coding
 
-The working tree contains 39 Practices. The published `agentic-coding@0.9.0` artifact remains unchanged.
+`agentic-coding@0.9.1` contains 39 Practices. Engineering explanations are available in `plain-language@0.1.0`.
 
 Canonical English · [简体中文](./i18n/zh-CN/README.md)
 
@@ -17,7 +17,7 @@ Distribution success does not establish stable triggering or downstream improvem
 
 ```sh
 # New installation:
-lore pack install agentic-coding@0.9.0
+lore pack install agentic-coding@0.9.1
 # Existing installation; the Registry selects the latest stable release:
 lore pack update agentic-coding
 ```
@@ -31,7 +31,7 @@ The Practices cover requirements, planning, implementation, testing, verificatio
   with the limitation that changes the developer's next decision beside it.
 - [Explain Engineering Work with Concrete Actions](../plain-language/practices/delivery/explain-engineering-work-plainly.md) has moved to the independent `plain-language` Pack.
 
-The published `0.9.0` still provides the explanation under its old ID. At release, upgrade to the Agentic Coding version that removes it and install Plain Language to keep one copy. Give the Developer the Conclusion First stays in Agentic Coding.
+Users of `0.9.0` can run `lore pack update agentic-coding@0.9.1` and `lore pack install plain-language@0.1.0` to receive the explanation under its new ID. Give the Developer the Conclusion First stays in Agentic Coding.
 
 These are software engineering collaboration Practices, not general everyday advice. They organize
 and explain a supported answer; `claim-only-supported-outcome` still decides claim scope and
@@ -173,6 +173,7 @@ This Pack is not a workflow engine, task manager, test framework, compactor, aut
 
 ## Release history
 
+- `0.9.1` moves the engineering explanation Practice and its worked examples to `plain-language@0.1.0`.
 - `0.9.0` adds [Keep Detours from Taking Over Delivery](./practices/implementation/keep-detours-from-taking-over-delivery.md) and revises `planning.organize-work-around-the-solution` with engineering tradeoffs and diagnostic cleanup guidance.
 - `0.8.0` adds two engineering communication Practices and revises existing guidance for readability. The earlier `0.7.0` artifact remains unchanged.
 - `0.7.0` adds `context.recommend-session-handoff` and `planning.organize-work-around-the-solution`, with Chinese companions, source attribution, and retrieval fixtures. It preserves the 35-Practice `0.6.0` artifact and separates experience-derived content value from unproven causal gains.

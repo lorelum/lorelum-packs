@@ -5,8 +5,8 @@
 
 See the [worked examples](references/engineering-communication.md) and the [中文阅读版](i18n/zh-CN/README.md).
 
-Install the candidate into an isolated Store with `lore pack install --path ./packs/plain-language --store-root <isolated-store>`. List both entries with `lore pack list plain-language --store-root <isolated-store>`, then read the applicable ID with `lore get <id>` using the same Store.
+Install from the official Registry with `lore pack install plain-language@0.1.0`. List both entries with `lore pack list plain-language`, then read the applicable ID with `lore get <id>`.
 
 When the conclusion and evidence are already there but come after the work log, use `agentic-coding.delivery.lead-with-engineering-conclusion`. Catalog metadata helps the host discover the two Plain Language entries. The host decides whether to retrieve either one.
 
-**Paired upgrade at release.** Published `agentic-coding@0.9.0` owns the old explanation ID. Installing Plain Language beside that release leaves both explanation IDs available. To receive the explanation once, upgrade Agentic Coding to the release that removes its copy and install Plain Language. Until the pair ships, use the local sources for the split.
+**Upgrading from Agentic Coding 0.9.0.** Run `lore pack update agentic-coding@0.9.1` and `lore pack install plain-language@0.1.0` to receive the explanation under its new Plain Language ID.

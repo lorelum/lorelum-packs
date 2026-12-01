@@ -5,4 +5,4 @@
 
 中文稿供阅读和审阅，英文正文是运行时来源。
 
-答案和依据已经齐全、只是藏在排查过程后面时，使用 `agentic-coding.delivery.lead-with-engineering-conclusion`。正式发布时，已有 `agentic-coding@0.9.0` 的用户需要同时安装 `plain-language`，并把 `agentic-coding` 升级到移除旧条目的版本。只加新包会让两个“讲清机制”的 ID 同时留在 Store 里。
+答案和依据已经齐全、只是藏在排查过程后面时，使用 `agentic-coding.delivery.lead-with-engineering-conclusion`。已有 `agentic-coding@0.9.0` 的用户可执行 `lore pack update agentic-coding@0.9.1` 和 `lore pack install plain-language@0.1.0`，通过新 ID 读取工程解释指导。
