@@ -108,7 +108,7 @@ python scripts/eval-queries --mode keyword --require-coverage --min-top3 0.90 \
   --baseline fixtures/agentic-coding/baselines/<previous-release>.json
 ```
 
-The standalone Plain Language fixture covers both entries. The mixed fixture declares `agentic-coding` in `comparison_packs` so the runner checks both catalogs and queries one Store containing both candidates. It fails if a declared neighbor is missing. Install the two **local source directories** when running the mixed fixture. The published `agentic-coding@0.9.0` still contains the pre-migration explanation.
+The standalone Plain Language fixture covers both entries. The mixed fixture checks both installed catalogs before running queries. It requires the referenced neighbors and uses `absent_practice_ids` to reject the old explanation ID still present in the published `agentic-coding@0.9.0`. Install both **local source directories** for this comparison.
 
 ```sh
 lore pack install --path packs/plain-language --store-root tmp/plain-solo
@@ -121,7 +121,7 @@ python scripts/eval-queries --fixtures fixtures/plain-language/queries-mixed.yam
   --store-root tmp/plain-mixed --check-discipline --out tmp/plain-mixed.json --report tmp/plain-mixed.md
 ```
 
-The [2026-12-01 split evaluation](fixtures/plain-language/baselines/split-2026-12-01.md) records each query's observed rank, including misses in both modes.
+The [2026-12-01 split evaluation](fixtures/plain-language/baselines/split-2026-12-01.md) records the observed ranks and misses in both modes for the initial 27 queries (13 standalone and 14 mixed). The later receipt and payment queries have mixed-Store observations only.
 
 ### Updating the query set
 

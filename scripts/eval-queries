@@ -95,6 +95,9 @@ def load_fixtures(path: str) -> dict:
             or any(not isinstance(name, str) or not name or "@" in name for name in comparisons)
             or primary in comparisons or len(set(comparisons)) != len(comparisons)):
         raise ValueError(f"{path}: comparison_packs must contain distinct Pack names other than {primary}")
+    absent = doc.get("absent_practice_ids", [])
+    if not isinstance(absent, list) or any(not isinstance(pid, str) or not pid for pid in absent):
+        raise ValueError(f"{path}: absent_practice_ids must be a list of Practice IDs")
     ids, texts = set(), set()
     for q in doc["queries"]:
         for field in ("id", "kind", "expect", "text"):
@@ -496,7 +499,12 @@ def main() -> int:
     for comparison in comparisons:
         print(f"comparison pack: {comparison['name']}@{comparison['version']}")
     comparison_ids = {pid for comparison in comparisons for pid in comparison["practice_ids"]}
-    runnable, skipped = partition_queries(doc["queries"], installed_ids | comparison_ids)
+    declared_ids = installed_ids | comparison_ids
+    unexpected = sorted(declared_ids.intersection(doc.get("absent_practice_ids", [])))
+    if unexpected:
+        print(f"error: fixture requires these installed IDs to be absent: {', '.join(unexpected)}", file=sys.stderr)
+        return 1
+    runnable, skipped = partition_queries(doc["queries"], declared_ids)
     if skipped:
         print(f"{len(skipped)} queries reference Practices absent from the declared Packs:")
         for s in skipped:

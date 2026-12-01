@@ -3,6 +3,7 @@ evaluation_only: true
 description: Compare Plain Language and Agentic Coding in the same Store. Use the post-migration Agentic Coding candidate.
 target_pack: plain-language@0.1.0
 comparison_packs: [agentic-coding]
+absent_practice_ids: [agentic-coding.delivery.explain-engineering-work-plainly]
 top_k: 3
 queries:
   # Keep the five cross-Pack neighbors under their original query IDs.
