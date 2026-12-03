@@ -4,11 +4,15 @@
 
 ## Review entry point
 
-Resolve the installed Pack with `lore pack list code-review` and give its [workflow](resource:references/review-workflow.md), the user's request, and the authorized review scope to the designated reviewer. Use the host's existing diff and source tools. Installation does not load the workflow or select a model.
+With the `0.1.1` candidate, first run `lore get code-review.navigation.start-review` when the user asks for findings on existing code changes. This includes “再 cr 一下” when it refers to the current diff. The entry explains what evidence supports a finding, when to block, and what to read next. Use writing guidance for requests about the PR wording. When asked for both, use the review entry for the code assessment.
+
+When delegating, pass the requested review scope and the entry ID or the applicable guidance. The [workflow](resource:references/review-workflow.md) covers scope, repository evidence, and reviewer dispatch.
 
 For an explicit request to consult domain guidance, the [delivery helper](resource:scripts/guidance.py) presents concise candidates and returns only the full Markdown body selected by the reviewer. It saves the complete records separately. The host does not invoke it for ordinary or repository-evidence-only review.
 
 ## Use
+
+To try the unreleased `0.1.1` candidate from this checkout, run `lore pack install --path ./packs/code-review --store-root <isolated-store>`. The entry and its five follow-up Practices work with `code-review` alone.
 
 Install from the official Registry. Add either companion to the same Store when its domain is relevant:
 

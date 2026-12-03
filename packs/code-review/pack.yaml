@@ -1,6 +1,6 @@
 name: code-review
-version: 0.1.0
-description: Review changes in repository context with domain navigation and explicit Practice delivery.
+version: 0.1.1
+description: "To review existing code changes for findings or merge blockers, first run `lore get code-review.navigation.start-review`. This includes PR and diff reviews, re-reviews, and requests like “再 cr 一下”. Use this entry for the code review portion of a request that also asks for PR text."
 author:
   name: Lorelum
 license: CC-BY-4.0
