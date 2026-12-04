@@ -1,6 +1,6 @@
 name: code-review
 version: 0.1.1
-description: "To review existing code changes for findings or merge blockers, first run `lore get code-review.navigation.start-review`. This includes PR and diff reviews, re-reviews, and requests like “再 cr 一下”. Use this entry for the code review portion of a request that also asks for PR text."
+description: "Start any review of existing code changes with `lore get code-review.navigation.start-review`. Read it before searching for guidance on specific problems. It helps you assess the changes and choose what guidance to read next. PR wording alone is not a code review."
 author:
   name: Lorelum
 license: CC-BY-4.0

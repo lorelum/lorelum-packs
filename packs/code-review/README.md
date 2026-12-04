@@ -4,7 +4,7 @@
 
 ## Review entry point
 
-With the `0.1.1` candidate, first run `lore get code-review.navigation.start-review` when the user asks for findings on existing code changes. This includes “再 cr 一下” when it refers to the current diff. The entry explains what evidence supports a finding, when to block, and what to read next. Use writing guidance for requests about the PR wording. When asked for both, use the review entry for the code assessment.
+In the `0.1.1` candidate, the installed Catalog points to `lore get code-review.navigation.start-review` whenever the task is to assess existing code changes: a first review, a focused review, or a re-review. Read it before searching for guidance on specific issues. It tells you what evidence to trace, which findings should block, and which follow-up Practice fits the diff. For PR wording alone, use writing guidance; when asked for both, use the review entry for the code assessment.
 
 When delegating, pass the requested review scope and the entry ID or the applicable guidance. The [workflow](resource:references/review-workflow.md) covers scope, repository evidence, and reviewer dispatch.
 

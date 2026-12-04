@@ -4,7 +4,7 @@ title: Start a Pull Request or Diff Review
 stage: review
 severity: info
 tech_stack: [code-review]
-applies_when: starting or repeating a review of existing code changes to identify defects, regressions, or merge blockers
+applies_when: beginning a review of existing code changes, whether broad, focused, or a re-review
 anti_patterns:
   - id: code-review.navigation.block-without-impact
     name: Block on a mechanism without establishing its impact
@@ -12,7 +12,7 @@ anti_patterns:
     severity: warn
 ---
 
-Start with the requested review scope, the result users or callers need, and the current contract. Read the diff and trace each changed behavior far enough to check that the expected result still works for supported inputs and relevant failures. On re-review, verify requested fixes against the current diff and check the paths they affected.
+Start with the requested review scope, the result users or callers need, and the current contract. Inspect the diff to identify which behaviors changed and use the routes below to decide what to trace. You do not need a suspected defect to start. On re-review, verify the requested fixes against the current diff and check the paths they affected.
 
 For each new state field, gate, or safeguard that matters to the change, ask what reachable failure it prevents, whether an existing guarantee already covers it, and what it costs on the normal or recovery path. Prefer removing a redundant addition when the simpler path still meets the contract and acceptance criteria. Keep protections that cover a real gap.
 
