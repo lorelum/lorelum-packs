@@ -1,6 +1,6 @@
 # Code Review
 
-`code-review@0.1.0` is a lightweight Knowledge Pack for reviewing changes in repository context. Its five Practices cover backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+This checkout contains the unreleased `code-review@0.1.1` candidate. Its six Practices cover the review entry point, backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
@@ -14,7 +14,7 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 To try the unreleased `0.1.1` candidate from this checkout, run `lore pack install --path ./packs/code-review --store-root <isolated-store>`. The entry and its five follow-up Practices work with `code-review` alone.
 
-Install from the official Registry. Add either companion to the same Store when its domain is relevant:
+For the published `0.1.0` release, install from the official Registry. Add either companion to the same Store when its domain is relevant:
 
 ```sh
 lore pack install code-review@0.1.0

@@ -13,7 +13,7 @@ Before dispatch, the host must verify both the designated model and reasoning le
 
 ## Workflow
 
-At the start of a review with guidance enabled, read `lore get code-review.navigation.start-review`. If the designated reviewer lacks the Catalog, give them the exact ID or the applicable guidance along with the review scope.
+Unless the review is repository-evidence-only, start by running `lore get code-review.navigation.start-review`. If the designated reviewer lacks the Catalog, give them the exact ID or the applicable guidance along with the review scope.
 
 1. Establish the requested scope: base and head or workspace state, changed paths, and inaccessible or excluded material. Read the request and diff to understand the intended behavior and affected usage paths, interfaces, or artifacts. For changed public interfaces or output formats, compare the contract seen by existing consumers as well as migrated callers. Trace the callers, consumers, configuration, tests, and contracts needed for the question; do not invent requirements or treat a partial diff as complete.
    With a specific question, answer it first and state if only that question was reviewed. An explicit request for full review with an emphasis still requires broad coverage. Keep the requested target and exclusions unchanged.

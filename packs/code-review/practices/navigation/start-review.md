@@ -26,7 +26,7 @@ Before reporting a finding, identify the trigger, changed code, applicable contr
 Read only the follow-up guidance that matches the diff. Use `lore get` with the exact ID.
 
 - `code-review.navigation.backend` for changed request handling, persistence, background jobs, messaging, or service calls.
-- `code-review.navigation.ui` for changed interaction, interface state, or rendering.
+- `code-review.navigation.ui` for changed interaction, interface state, or rendering in web, desktop, or terminal UIs.
 - `code-review.async.choose-when-work-finishes` when a change moves work across a completion boundary.
 - `code-review.logging.check-log-changes` when logging changes affect diagnosis or behavior.
 - `code-review.testing.check-test-changes` when tests, mocks, or assertions change and failures must still be detected.
