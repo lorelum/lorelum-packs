@@ -84,10 +84,13 @@ packs:
         ref: issue-pr-etiquette-v0.1.1
         path: packs/issue-pr-etiquette
   - name: code-review
-    description: Review changes in repository context with domain navigation and explicit Practice delivery.
+    description: "Start any review of existing code changes with `lore get code-review.navigation.start-review`, before searching for guidance on specific problems. The Pack helps assess changes in repository context, with domain navigation and optional Practice delivery. PR wording alone is not a code review."
     releases:
       - version: 0.1.0
         ref: code-review-v0.1.0
+        path: packs/code-review
+      - version: 0.1.1
+        ref: code-review-v0.1.1
         path: packs/code-review
   - name: backend-engineering
     description: Make backend decisions about task lifetimes, concurrency, message delivery, LLM usage, optional work, and state transitions.
