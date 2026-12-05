@@ -1,16 +1,20 @@
 # Code Review
 
-`code-review@0.1.0` is a lightweight Knowledge Pack for reviewing changes in repository context. Its five Practices cover backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+This checkout contains the unreleased `code-review@0.1.1` candidate. Its six Practices cover the review entry point, backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
-Resolve the installed Pack with `lore pack list code-review` and give its [workflow](resource:references/review-workflow.md), the user's request, and the authorized review scope to the designated reviewer. Use the host's existing diff and source tools. Installation does not load the workflow or select a model.
+In the `0.1.1` candidate, the installed Catalog points to `lore get code-review.navigation.start-review` whenever the task is to assess existing code changes: a first review, a focused review, or a re-review. Read it before searching for guidance on specific issues. It tells you what evidence to trace, which findings should block, and which follow-up Practice fits the diff. For PR wording alone, use writing guidance; when asked for both, use the review entry for the code assessment.
+
+When delegating, pass the requested review scope and the entry ID or the applicable guidance. The [workflow](resource:references/review-workflow.md) covers scope, repository evidence, and reviewer dispatch.
 
 For an explicit request to consult domain guidance, the [delivery helper](resource:scripts/guidance.py) presents concise candidates and returns only the full Markdown body selected by the reviewer. It saves the complete records separately. The host does not invoke it for ordinary or repository-evidence-only review.
 
 ## Use
 
-Install from the official Registry. Add either companion to the same Store when its domain is relevant:
+To try the unreleased `0.1.1` candidate from this checkout, run `lore pack install --path ./packs/code-review --store-root <isolated-store>`. The entry and its five follow-up Practices work with `code-review` alone.
+
+For the published `0.1.0` release, install from the official Registry. Add either companion to the same Store when its domain is relevant:
 
 ```sh
 lore pack install code-review@0.1.0
