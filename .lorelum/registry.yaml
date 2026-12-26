@@ -155,3 +155,6 @@ packs:
       - version: 0.1.0
         ref: anti-slop-v0.1.0
         path: packs/anti-slop
+      - version: 0.1.1
+        ref: anti-slop-v0.1.1
+        path: packs/anti-slop
