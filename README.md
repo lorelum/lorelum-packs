@@ -20,7 +20,7 @@ This repository is the official public catalog for installable Lorelum Knowledge
   - [0.3.0 release verification](./fixtures/pack-creator/pack-creator-0.3.0-release.md) records the official Registry upgrade from `0.2.1`, Practice readback, and resource check.
 - `react-web-craft@0.1.1` — 24 Practices for React web application design and performance across component state, async data flow, code loading, rendering, and component composition.
   - [简体中文本地化](./packs/react-web-craft/i18n/zh-CN/README.md) is available as non-runtime companion content.
-- `agentic-coding@0.9.1` — 39 decision-focused Practices. Engineering explanations moved to `plain-language@0.1.0`. Agentic Coding continues to guide developers to lead with the engineering conclusion.
+- `agentic-coding@0.9.2` — 39 decision-focused Practices. Engineering explanations moved to `plain-language@0.1.0`. Agentic Coding continues to guide developers to lead with the engineering conclusion. Immutable release ref `agentic-coding-v0.9.2`.
   - [Content adoption and retrieval observations](./fixtures/agentic-coding/baselines/agentic-coding-0.7.0-content-2026-10-30.md) include known misses and distinguish finite evidence from stable triggering or comparative superiority.
   - [Official 0.7.0 release verification](./fixtures/agentic-coding/baselines/agentic-coding-0.7.0-release-2026-10-30.md) records exact-version installation, default update from `0.6.0`, 37-ID readback, and unchanged evidence limits.
   - [简体中文本地化](./packs/agentic-coding/i18n/zh-CN/README.md) is available as non-runtime companion content.

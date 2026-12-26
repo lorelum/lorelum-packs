@@ -41,6 +41,9 @@ packs:
       - version: 0.9.1
         ref: agentic-coding-v0.9.1
         path: packs/agentic-coding
+      - version: 0.9.2
+        ref: agentic-coding-v0.9.2
+        path: packs/agentic-coding
   - name: plain-language
     description: "Use Plain Language when the reader would have to guess how a piece of work affects what they care about. Connect the action to its purpose and observable consequence, including for work still being proposed. When the reader needs an account of the work so far, connect the evidence to the decision they face. 读者需要自己猜某件事跟自己有什么关系时，讲清谁做什么、为什么、会带来什么变化。读者要依据已有工作作判断时，补齐影响判断的背景、对照和证据。"
     releases:

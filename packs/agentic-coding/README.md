@@ -17,7 +17,7 @@ Distribution success does not establish stable triggering or downstream improvem
 
 ```sh
 # New installation:
-lore pack install agentic-coding@0.9.1
+lore pack install agentic-coding@0.9.2
 # Existing installation; the Registry selects the latest stable release:
 lore pack update agentic-coding
 ```
@@ -173,7 +173,7 @@ This Pack is not a workflow engine, task manager, test framework, compactor, aut
 
 ## Release history
 
-- `0.9.2` (unreleased candidate): renames five high-obscurity Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70, Batches 1–2), preserving all 39 Practices and their decision guidance:
+- `0.9.2` (immutable release ref `agentic-coding-v0.9.2`): renames five high-obscurity Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70, Batches 1–2), preserving all 39 Practices and their decision guidance:
   - `agentic-coding.correction.restore-authoritative-baseline` → `agentic-coding.correction.reset-obsolete-work-after-user-correction`
   - `agentic-coding.planning.map-plan-to-user-capability` → `agentic-coding.planning.connect-plan-tasks-to-complete-user-flow`
   - `agentic-coding.planning.derive-committed-set-from-concerns` → `agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions`
