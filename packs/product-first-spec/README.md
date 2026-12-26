@@ -36,13 +36,13 @@ A single lean starter outline (`assets/behavior-brief-starter.md`) covers both f
 
 ## Use
 
-Install `product-first-spec@0.2.0` from the official Registry:
+Install `product-first-spec@0.2.1` from the official Registry:
 
 ```sh
-lore pack install product-first-spec@0.2.0
+lore pack install product-first-spec@0.2.1
 ```
 
-Upgrade an existing `0.1.1` installation:
+Upgrade an existing `0.2.0` installation:
 
 ```sh
 lore pack update product-first-spec
@@ -64,7 +64,7 @@ This Pack does not require any spec CLI, `openspec/` directory, `specs/` living-
 - `0.1.0` (`product-first-spec-v0.1.0`): initial official Registry release (14 Practices).
 - `0.1.1` (`product-first-spec-v0.1.1`): trimmed Practice bodies and added per-phase retrieval budgets while preserving all 14 IDs.
 - `0.2.0` (immutable release ref `product-first-spec-v0.2.0`): breaks cleanly from OpenSpec file/DSL ceremony for stronger legacy-repo compliance—retires `closure.merge-deltas-into-living-specs-and-retire-change-plans` (14 → 13 Practices), renames `planning.explore-current-specs-before-proposing` to `planning.explore-observed-behavior-before-proposing`, embeds an explicit authority hierarchy and anti-ceremony gate, adopts `Observed`/`Required`/`Proposed`/`Deferred` framing, adds a brownfield single-chain trace and realest-reachable verification ladder, replaces the two legacy templates with one lean `assets/behavior-brief-starter.md`, and aligns `lore get` guidance with standalone reads.
-- `0.2.1` (unreleased candidate): renames two Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70), preserving all 13 Practices and their decision guidance:
+- `0.2.1` (immutable release ref `product-first-spec-v0.2.1`): renames two Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70), preserving all 13 Practices and their decision guidance:
   - `product-first-spec.planning.keep-change-layers-distinct-and-synced` → `product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot`
   - `product-first-spec.product.state-defaults-consent-ownership-and-invariants` → `product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts`
 
