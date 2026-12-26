@@ -47,6 +47,9 @@ packs:
       - version: 0.1.0
         ref: plain-language-v0.1.0
         path: packs/plain-language
+      - version: 0.2.0
+        ref: plain-language-v0.2.0
+        path: packs/plain-language
   - name: pack-creator
     description: "Practices for creating atomic, retrievable, reviewable Lorelum Knowledge Packs, including repository-local project layers and verifiable Registry releases."
     releases:

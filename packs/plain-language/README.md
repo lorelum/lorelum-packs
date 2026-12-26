@@ -13,6 +13,6 @@ When the conclusion and evidence are already there but come after the work log, 
 
 ## Release history
 
-- `0.2.0` (unreleased candidate): renames one Practice ID for ID-only (`L0`) selection readability (issue #70) without changing its decision meaning:
+- `0.2.0` (immutable release ref `plain-language-v0.2.0`): renames one Practice ID for ID-only (`L0`) selection readability (issue #70) without changing its decision meaning:
   - `plain-language.delivery.summarize-for-the-readers-decision` → `plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision`
 - `0.1.0`: initial release; moved the engineering explanation Practice from `agentic-coding@0.9.0` and added the reader-decision summary Practice. Users upgrading from `agentic-coding@0.9.0` can run `lore pack update agentic-coding` and `lore pack install plain-language`.

@@ -11,6 +11,6 @@
 
 ## 版本变更
 
-- `0.2.0`（未发布候选版）：按 #70 纯 ID 可读性门禁将摘要条目重命名（不改变决策含义）：
+- `0.2.0`（不可变发布 ref：`plain-language-v0.2.0`）：按 #70 纯 ID 可读性门禁将摘要条目重命名（不改变决策含义）：
   - `plain-language.delivery.summarize-for-the-readers-decision` → `plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision`
 - `0.1.0`：首发版本。已有 `agentic-coding@0.9.0` 的用户可执行 `lore pack update agentic-coding` 和 `lore pack install plain-language`，通过新 ID 读取工程解释指导。
