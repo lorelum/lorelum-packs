@@ -1,6 +1,6 @@
 # Pack Creator
 
-`pack-creator@0.5.0` (unreleased candidate; latest Registry release `0.4.0`) is a domain-neutral Knowledge Pack for creating Lorelum Packs whose Practices can be retrieved independently, understood by humans, used as repository-local project layers or versioned releases, evaluated without confusing format success with semantic or behavioral quality, and supplemented with safely routed Pack-native resources.
+`pack-creator@0.5.0` is a domain-neutral Knowledge Pack for creating Lorelum Packs whose Practices can be retrieved independently, understood by humans, used as repository-local project layers or versioned releases, evaluated without confusing format success with semantic or behavioral quality, and supplemented with safely routed Pack-native resources.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
@@ -54,8 +54,8 @@ Read [the project-local Pack guide](resource:references/project-local-packs.md) 
 - `0.2.1` revises the guidance for readability and completes the project-local starter and resource checklist.
 - `0.3.0` adds task-shaped Pack design guidance and removes fixed Practice body-section expectations. Format validation and an exploratory authoring comparison do not establish improved downstream behavior.
 - `0.3.1` adds a method to the resource review checklist for evaluating how an ordinary code review retrieves and uses a domain Pack. This release changes one asset. It retains the 28 Practices from `0.3.0`.
-- `0.4.0` (`pack-creator-v0.4.0`) preserves all 28 Practice IDs, stages, severities, and resource links while slimming canonical EN and `zh-CN` Practice bodies into high-density decision/boundary guidance and folding in validated lessons on context and retrieval budgets, deterministic validators vs. judgment Practices, anti-magnet/Anti-Goodhart retrieval evaluation, and four-layer evaluation evidence. Upgrade an existing `0.3.1` installation with `lore pack update pack-creator`.
-- `0.5.0` (unreleased candidate) adds `pack-creator.authoring.name-practice-ids-plainly-and-gate-renames` (29 Practices total) to establish the official-Pack Practice ID readability baseline, anti-magnet slug restraint, anchor-word preservation, and small-batch cross-model regression gating for ID renames without changing any existing Practice ID.
+- `0.4.0` (`pack-creator-v0.4.0`) preserves all 28 Practice IDs, stages, severities, and resource links while slimming canonical EN and `zh-CN` Practice bodies into high-density decision/boundary guidance and folding in validated lessons on context and retrieval budgets, deterministic validators vs. judgment Practices, anti-magnet/Anti-Goodhart retrieval evaluation, and four-layer evaluation evidence.
+- `0.5.0` (unreleased candidate) adds `pack-creator.authoring.name-practice-ids-plainly-and-gate-renames` (29 Practices total) to establish the official-Pack Practice ID readability baseline, anti-magnet slug restraint, anchor-word preservation, and small-batch cross-model regression gating for ID renames without changing any existing Practice ID. Upgrade an existing `0.4.0` installation with `lore pack update pack-creator`.
 
 ## Release evidence status
 

@@ -1,6 +1,6 @@
 # `agentic-coding` 简体中文阅读版
 
-`agentic-coding@0.9.2`（未发布候选版；最新 Registry 发布版 `0.9.1`）包含 39 条 Practice 中文阅读稿。中文稿供人工阅读，英文是运行时正文的权威来源。
+`agentic-coding@0.9.2` 包含 39 条 Practice 中文阅读稿。中文稿供人工阅读，英文是运行时正文的权威来源。
 
 ### 0.9.2 变更（ID 可读性精修）
 

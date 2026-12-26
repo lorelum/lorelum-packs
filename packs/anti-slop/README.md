@@ -1,6 +1,6 @@
 # Anti-Slop
 
-`anti-slop@0.1.1` (unreleased candidate; latest Registry release `0.1.0`) is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
+`anti-slop@0.1.1` is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes & symptom index](./references/probes-and-symptom-index.md)
 

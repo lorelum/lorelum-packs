@@ -1,6 +1,6 @@
 # Agentic Coding
 
-`agentic-coding@0.9.2` (unreleased candidate; latest Registry release `0.9.1`) contains 39 Practices. Engineering explanations are available in `plain-language`.
+`agentic-coding@0.9.2` contains 39 Practices. Engineering explanations are available in `plain-language`.
 
 Canonical English · [简体中文](./i18n/zh-CN/README.md)
 

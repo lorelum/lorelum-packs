@@ -1,13 +1,13 @@
 # Plain Language · 说人话
 
-`plain-language@0.2.0` (unreleased candidate; latest Registry release `0.1.0`) contains two Practices:
+`plain-language@0.2.0` contains two Practices:
 
 - When a reader would have to guess how an action produces the outcome they care about, use [Explain Engineering Work with Concrete Actions](practices/delivery/explain-engineering-work-plainly.md).
 - When a reader needs to judge what the work so far establishes, bring together the relevant facts using [Summarize Engineering Work for the Reader's Decision](practices/delivery/summarize-evidence-and-status-for-handoff-or-decision.md).
 
 See the [worked examples](references/engineering-communication.md) and the [中文阅读版](i18n/zh-CN/README.md).
 
-Install from the official Registry with `lore pack install plain-language` (current published release `0.1.0`; `0.2.0` is an unreleased candidate). List both entries with `lore pack list plain-language`, then read the applicable ID with `lore get <id>`.
+Install from the official Registry with `lore pack install plain-language@0.2.0` (or `lore pack update plain-language` to upgrade from `0.1.0`). List both entries with `lore pack list plain-language`, then read the applicable ID with `lore get <id>`.
 
 When the conclusion and evidence are already there but come after the work log, use `agentic-coding.delivery.lead-with-engineering-conclusion`. Catalog metadata helps the host discover the two Plain Language entries. The host decides whether to retrieve either one.
 

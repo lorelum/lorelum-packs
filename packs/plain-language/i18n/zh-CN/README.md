@@ -1,6 +1,6 @@
 # 说人话
 
-`plain-language@0.2.0`（未发布候选版；最新 Registry 发布版 `0.1.0`）包含 2 条 Practice：
+`plain-language@0.2.0` 包含 2 条 Practice：
 
 - 读者还得自己猜一个动作和他关心的结果有什么关系时，用[具体动作讲清工程工作](practices/delivery/explain-engineering-work-plainly.md)。
 - 读者要根据已有工作作判断时，把影响这个判断的事实放在一起，见[按读者要做的判断来总结](practices/delivery/summarize-evidence-and-status-for-handoff-or-decision.md)。
