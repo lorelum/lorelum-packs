@@ -114,13 +114,16 @@ packs:
         ref: code-review-v0.2.2
         path: packs/code-review
   - name: backend-engineering
-    description: Make cross-language backend decisions across eleven domains with a two-tier structure of 55 universal core decisions and 13 compact pitfall micro-reminders covering architecture and boundaries, domain modeling/aggregate ownership/concurrent edit conflicts, ingress/HTTP/proxy/API contracts, database transactions/indexes/capacity/backups/bulk streams/timeouts/caching/projections/migrations, security/auth lifecycles/delegated identity/untrusted workload sandboxing/SSRF/CORS/deserialization/PII/pooled tenant isolation, billing/precision/metered usage/auditable ledgers, concurrency/async runtimes/subprocesses/shared memory, distributed delivery/provider sync/reconciliation/webhooks/events/workflows/realtime/scheduling, resilience/stampedes/telemetry/health probes, object storage/path containment/SQLite/local atomic files, and backend testing.
+    description: "Make cross-language backend decisions across eleven domains with a two-tier structure of 55 universal core decisions and 13 compact pitfall micro-reminders covering architecture and boundaries, domain modeling/aggregate ownership/concurrent edit conflicts, ingress/HTTP/proxy/API contracts, database transactions/indexes/capacity/backups/bulk streams/timeouts/caching/projections/migrations, security/auth lifecycles/delegated identity/untrusted workload sandboxing/SSRF/CORS/deserialization/PII/pooled tenant isolation, billing/precision/metered usage/auditable ledgers, concurrency/async runtimes/subprocesses/shared memory, distributed delivery/provider sync/reconciliation/webhooks/events/workflows/realtime/scheduling, resilience/stampedes/telemetry/health probes, object storage/path containment/SQLite/local atomic files, and backend testing."
     releases:
       - version: 0.1.0
         ref: backend-engineering-v0.1.0
         path: packs/backend-engineering
       - version: 0.2.0
         ref: backend-engineering-v0.2.0
+        path: packs/backend-engineering
+      - version: 0.2.1
+        ref: backend-engineering-v0.2.1
         path: packs/backend-engineering
   - name: frontend-engineering
     description: Keep asynchronous UI results with their current owner and bound work on the paths users wait for.

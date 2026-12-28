@@ -7,13 +7,13 @@
 
 ## Use
 
-To install `backend-engineering@0.2.0` from the official Registry:
+To install `backend-engineering@0.2.1` from the official Registry:
 
 ```sh
-lore pack install backend-engineering@0.2.0
+lore pack install backend-engineering@0.2.1
 ```
 
-To upgrade an existing installation from `0.1.0`:
+To upgrade an existing installation from `0.2.0`:
 
 ```sh
 lore pack update backend-engineering
@@ -150,5 +150,5 @@ See [Sources and synthesis](references/SOURCES.md) and [Trigger Readiness](refer
 
 ## Release history
 
-- `0.2.1` (unreleased candidate): clarifies throughput chunking vs. per-item/per-aggregate fault-isolation transaction boundaries and post-commit shared-cache publication in `data.process-bulk-imports-exports-and-streams` and `data.align-transactions-and-write-semantics`, and adds legacy schema/queue-constrained fallback limits in `architecture.choose-sync-vs-async-execution-boundaries` (issue #73).
+- `0.2.1` (immutable release ref `backend-engineering-v0.2.1`): clarifies throughput chunking vs. per-item/per-aggregate fault-isolation transaction boundaries and post-commit shared-cache publication in `data.process-bulk-imports-exports-and-streams` and `data.align-transactions-and-write-semantics`, and adds legacy schema/queue-constrained fallback limits in `architecture.choose-sync-vs-async-execution-boundaries` (issue #73).
 - `0.2.0`: published Registry release (`backend-engineering-v0.2.0`).
