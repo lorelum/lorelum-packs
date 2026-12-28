@@ -12,15 +12,15 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 ## Use
 
-To install `code-review@0.2.2` from the official Registry alongside optional companion Packs:
+To install `code-review@0.2.3` from the official Registry alongside optional companion Packs:
 
 ```sh
-lore pack install code-review@0.2.2
+lore pack install code-review@0.2.3
 lore pack install backend-engineering@0.2.0
 lore pack install frontend-engineering@0.1.0
 ```
 
-To upgrade an existing installation from `0.2.1`:
+To upgrade an existing installation from `0.2.2`:
 
 ```sh
 lore pack update code-review
@@ -34,5 +34,5 @@ Use navigation and focused review Practices to trace distinct changed behavior p
 
 ## Release history
 
-- `0.2.3` (unreleased candidate): aligns `start-review`, `README.md`, and `references/review-workflow.md` with standalone `lore get <id>` commands, removing `;`-chained `lore get` instructions (issue #73).
+- `0.2.3` (immutable release ref `code-review-v0.2.3`): aligns `start-review`, `README.md`, and `references/review-workflow.md` with standalone `lore get <id>` commands, removing `;`-chained `lore get` instructions (issue #73).
 - `0.2.2`: published Registry release (`code-review-v0.2.2`).
