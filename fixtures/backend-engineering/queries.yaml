@@ -1,12 +1,11 @@
 # Retrieval regression fixture (NOT a blind behavioral or false-blocker benchmark):
-# This fixture checks local retrieval ranking for backend-engineering@0.2.0 (68 Practices)
-# installed alongside code-review@0.2.0 (from ../code-review-020/packs/code-review, since
-# packs/code-review in this worktree is still 0.1.1) plus the 7 published baseline Packs.
+# Originally authored for backend-engineering@0.2.0 (68 Practices) competing alongside
+# the published official baseline Packs; queries remain frozen for 0.2.1 regression checks.
 # Downstream PR review quality and false-blocker rates require separate blind multi-repo A/B runs.
 fixture_set: backend-engineering-queries
 evaluation_only: true
-description: Situation-worded, non-cloned retrieval evaluation for backend-engineering@0.2.0 (68 Practices across 11 domains) competing inside the full 9-Pack official catalog, including hard minimal-difference and legitimate-counterexample queries.
-target_pack: backend-engineering@0.2.0
+description: Situation-worded, non-cloned retrieval evaluation for backend-engineering@0.2.1 (68 Practices across 11 domains) competing inside the full 9-Pack official catalog, including hard minimal-difference and legitimate-counterexample queries.
+target_pack: backend-engineering@0.2.1
 comparison_packs:
   - code-review
   - agentic-coding
