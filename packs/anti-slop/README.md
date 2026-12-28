@@ -31,7 +31,7 @@ Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes
 Install from the Registry and browse exact IDs:
 
 ```sh
-lore pack install anti-slop@0.1.1
+lore pack install anti-slop@0.1.2
 lore pack list anti-slop
 ```
 
@@ -77,6 +77,6 @@ See [SOURCES.md](./SOURCES.md) for provenance and synthesis boundaries.
 
 ## Release history
 
-- `0.1.2` (unreleased candidate): strengthens the Catalog routing trigger in `pack.yaml` for features, bugfixes, and refactors in existing non-trivial/messy modules (exempting typos, copy, and single-constant edits), adds an inline symptom-to-ID routing list in `anti-slop.triage.choose-change-posture`, enriches `legacy/*` symptom vocabulary, and removes `;`-chained `lore get` commands in favor of standalone reads (issue #73); all 14 `anti-slop` Practice IDs remain unchanged.
+- `0.1.2` (immutable release ref `anti-slop-v0.1.2`): strengthens the Catalog routing trigger in `pack.yaml` for features, bugfixes, and refactors in existing non-trivial/messy modules (exempting typos, copy, and single-constant edits), adds an inline symptom-to-ID routing list in `anti-slop.triage.choose-change-posture`, enriches `legacy/*` symptom vocabulary, and removes `;`-chained `lore get` commands in favor of standalone reads (issue #73); all 14 `anti-slop` Practice IDs remain unchanged.
 - `0.1.1` (immutable release ref `anti-slop-v0.1.1`): updates the companion cross-reference in `anti-slop.evolution.share-rules-that-change-together` from `agentic-coding.implementation.preserve-responsibility-boundaries` to `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component` (issue #70); all 14 `anti-slop` Practice IDs remain unchanged.
 - `0.1.0`: initial release (`anti-slop-v0.1.0`).
