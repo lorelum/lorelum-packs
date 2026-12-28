@@ -1,6 +1,6 @@
 # `pack-creator` 简体中文审阅版
 
-这里是 `pack-creator@0.5.1`（未发布候选版；最新 Registry 发布版为 `pack-creator-v0.5.0`）的 29 条 Practice 中文审阅稿。`0.5.1` 在保留 `0.5.0` 全部 29 个 Practice ID 的基础上，将 `pack-creator.review.run-subtractive-content-review` 对齐为独立 `lore get <id>` 读取规范（移除 `;` 拼接指令，issue #73）。已有 `0.4.0` 安装可通过 `lore pack update pack-creator` 升级到最新已发布的 `0.5.0`。
+这里是 `pack-creator@0.5.1`（不可变发布 tag `pack-creator-v0.5.1`）的 29 条 Practice 中文审阅稿。`0.5.1` 在保留 `0.5.0` 全部 29 个 Practice ID 的基础上，将 `pack-creator.review.run-subtractive-content-review` 对齐为独立 `lore get <id>` 读取规范（移除 `;` 拼接指令，issue #73）。已有 `0.5.0` 安装可通过 `lore pack update pack-creator` 升级。
 
 [`../../practices`](../../practices/) 中的英文 canonical 文件是运行时权威：Practice ID、anti-pattern ID、trigger、动作、例外和发布含义都由英文文件控制。中文文件通过相同相对路径与 canonical 对应，不复制 runtime frontmatter。若中英文意义冲突，应先修正 canonical，再重新同步译文，不能只在中文中另写规则。
 

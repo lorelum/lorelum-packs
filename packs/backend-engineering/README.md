@@ -1,6 +1,6 @@
 # Backend Engineering
 
-`backend-engineering@0.2.1` (unreleased candidate; latest Registry release `0.2.0`) covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
+`backend-engineering@0.2.1` covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
 
 - **55 Universal Core Decisions**: broad, high-reuse engineering and architectural choices spanning topology, domain invariants and concurrent edits, API/HTTP/proxy contracts, storage/capacity/recovery, authorization/delegation/sandboxing, billing, concurrency, distributed workflows and control-plane reconciliation, resilience, SQLite/object/path safety, and backend verification (prose opens with `**Decision:**`).
 - **13 Compact Pitfall Micro-Reminders** *(labeled `[Micro]` in this README catalog index; prose opens with `**Reminder:**`—no extra frontmatter tag is added on `alpha.8`)*: ultra-short, high-signal guardrails for narrow, high-impact code traps—designed for zero truncation and graded for future deterministic trigger compatibility (see [Trigger Readiness](references/TRIGGER-READINESS.md)).

@@ -1,6 +1,6 @@
 # Code Review
 
-`code-review@0.2.3` (unreleased candidate; latest Registry release `0.2.2`) contains twelve Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations (including additive-looking wire/enum/serialization breaks and strict external-consumer decoders), resource bounds/external calls/cache boundaries, control-flow and boundary-value regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.2.3` contains twelve Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations (including additive-looking wire/enum/serialization breaks and strict external-consumer decoders), resource bounds/external calls/cache boundaries, control-flow and boundary-value regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
